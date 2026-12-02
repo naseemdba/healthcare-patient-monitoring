@@ -61,3 +61,30 @@ doctor_id	     FK
 followup_date	 Date
 status	         String
 remarks	         Text
+============================================================================
+
+diet_plan:
+diet_plan_id
+patient_id
+diet_type
+instructions
+start_date
+end_date
+
+Examples:
+Diabetes Diet
+Low Sodium Diet
+Weight Loss Diet
+
+exercise_plan:
+exercise_plan_id
+patient_id
+exercise_type
+duration_minutes
+frequency
+
+Examples:
+Walking
+Running
+Yoga
+Cycling
