@@ -1,17 +1,18 @@
--- =====================================
--- Healthcare Patient Monitoring System
--- Database Schema
--- =====================================
-
-CREATE TABLE patient
+CREATE TABLE consultation
 (
-    patient_id SERIAL PRIMARY KEY,
-    first_name VARCHAR(100) NOT NULL,
-    last_name VARCHAR(100) NOT NULL,
-    gender VARCHAR(20),
-    date_of_birth DATE,
-    phone VARCHAR(20) UNIQUE,
-    email VARCHAR(100) UNIQUE,
-    address TEXT,
-    created_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    consultation_id SERIAL PRIMARY KEY,
+    patient_id INTEGER NOT NULL,
+    doctor_id INTEGER NOT NULL,
+    consultation_date DATE NOT NULL,
+    diagnosis TEXT,
+    prescription TEXT,
+    notes TEXT,
+
+    CONSTRAINT fk_consultation_patient
+        FOREIGN KEY (patient_id)
+        REFERENCES patient(patient_id),
+
+    CONSTRAINT fk_consultation_doctor
+        FOREIGN KEY (doctor_id)
+        REFERENCES doctor(doctor_id)
 );
