@@ -62,7 +62,6 @@ followup_date	 Date
 status	         String
 remarks	         Text
 ============================================================================
-
 diet_plan:
 diet_plan_id
 patient_id
