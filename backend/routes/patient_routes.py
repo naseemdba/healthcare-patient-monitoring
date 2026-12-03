@@ -1,7 +1,10 @@
 from flask import Blueprint, jsonify
 from models.patient import Patient
 
-patient_bp = Blueprint("patient_bp", __name__)
+patient_bp = Blueprint(
+    "patient_bp",
+    __name__
+)
 
 @patient_bp.route("/patients", methods=["GET"])
 def get_patients():
