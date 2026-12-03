@@ -4,13 +4,21 @@ from database import db
 
 app = Flask(__name__)
 app.config.from_object(Config)
-from routes.consultation_routes import consultation_bp
-from routes.doctor_routes import doctor_bp
 from routes.patient_routes import patient_bp
+from routes.doctor_routes import doctor_bp
+from routes.consultation_routes import consultation_bp
+from routes.health_metrics_routes import health_metrics_bp
+from routes.followup_routes import followup_bp
+from routes.diet_plan_routes import diet_plan_bp
+from routes.exercise_plan_routes import exercise_plan_bp
 db.init_app(app)
-app.register_blueprint(consultation_bp)
-app.register_blueprint(doctor_bp)
 app.register_blueprint(patient_bp)
+app.register_blueprint(doctor_bp)
+app.register_blueprint(consultation_bp)
+app.register_blueprint(health_metrics_bp)
+app.register_blueprint(followup_bp)
+app.register_blueprint(diet_plan_bp)
+app.register_blueprint(exercise_plan_bp)
 @app.route("/")
 def home():
     return {
