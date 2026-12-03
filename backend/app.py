@@ -4,9 +4,9 @@ from database import db
 
 app = Flask(__name__)
 app.config.from_object(Config)
-
+from routes.patient_routes import patient_bp
 db.init_app(app)
-
+app.register_blueprint(patient_bp)
 @app.route("/")
 def home():
     return {

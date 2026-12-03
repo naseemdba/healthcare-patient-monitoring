@@ -11,3 +11,4 @@ class Patient(db.Model):
     phone = db.Column(db.String(20))
     email = db.Column(db.String(100))
     address = db.Column(db.Text)
+    

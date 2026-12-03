@@ -2,10 +2,10 @@ import psycopg2
 
 try:
     conn = psycopg2.connect(
-        host="localhost",
+        host="127.0.0.1",
         database="healthcaredb",
         user="healthadmin",
-        password="Welcome123"
+        password="HealthCare123"
     )
 
     print("Database Connected Successfully")
