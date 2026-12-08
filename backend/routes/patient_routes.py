@@ -1,4 +1,6 @@
-from flask import Blueprint, jsonify
+from flask import Blueprint, jsonify, request
+
+from database import db
 from models.patient import Patient
 
 patient_bp = Blueprint(
@@ -27,4 +29,26 @@ def get_patients():
         )
 
     return jsonify(result)
-    
+
+
+@patient_bp.route("/patients", methods=["POST"])
+def create_patient():
+
+    data = request.get_json()
+
+    patient = Patient(
+        first_name=data["first_name"],
+        last_name=data["last_name"],
+        gender=data["gender"],
+        phone=data["phone"],
+        email=data["email"]
+    )
+
+    db.session.add(patient)
+    db.session.commit()
+
+    return jsonify(
+        {
+            "message": "Patient created successfully"
+        }
+    ), 201
