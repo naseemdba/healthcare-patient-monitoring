@@ -1,66 +1,222 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 
-// Single place for the backend address.
-// If you add "proxy": "http://127.0.0.1:5000" to package.json, change this to "".
-const API_BASE = "http://127.0.0.1:5000";
+/* ================================================================== *
+ *  Healthcare Patient Monitoring System                              *
+ *  Theme: Oman flag (red #C8102E / white / green #00843D)            *
+ *  Reads AND inserts: /patients /doctors /consultations              *
+ *                     /health-metrics                                *
+ *                                                                   *
+ *  The insert forms POST JSON to the same base URL the tables read   *
+ *  from. The `name` values in the *_FIELDS lists below must match    *
+ *  the column / attribute names your Flask + PostgreSQL models use.  *
+ * ================================================================== */
+ const API_BASE = "";
+// If you add  "proxy": "http://127.0.0.1:5000"  to package.json, use:
+// const API_BASE = "";
 
-/* ------------------------------------------------------------------
-   Colour scheme: the flag of Oman — red, white and green.
-   All shades are declared once here so the look can be tuned in one place.
-------------------------------------------------------------------- */
 const FLAG = {
-  red: "#C8102E",       // flag red — header, table headings
-  redDark: "#9C0B22",   // depth / table header rules
-  green: "#00843D",     // flag green — section headings, totals
-  greenDark: "#00682F",
-  white: "#FFFFFF",     // flag white — page and card background
-  ink: "#2B2B2B",       // body text on white
-  softRed: "#FCEBEF",   // red wash for banners and alternating rows
-  softGreen: "#EAF5EE", // green wash for the page base
-  line: "#EFD7DC",      // table rules and card outline
+  red: "#C8102E",
+  redDark: "#A50D26",
+  redTint: "#FCF1F3",
+  redLine: "#EFD7DC",
+  green: "#00843D",
+  greenDark: "#00652F",
+  greenTint: "#EDF6F0",
+  white: "#FFFFFF",
+  ink: "#2B2B2B",
+  inkSoft: "#5C5C5C",
 };
 
-/**
- * Fetch one endpoint and always return a plain array.
- * Returns [] instead of throwing when an optional endpoint is unavailable,
- * so one broken route cannot blank the whole dashboard.
- */
-async function getJSON(path, { required = false } = {}) {
-  const response = await fetch(`${API_BASE}${path}`);
-  if (!response.ok) {
-    if (required) throw new Error(`${path} responded ${response.status}`);
-    console.warn(`${path} responded ${response.status} - rendering as empty.`);
-    return [];
-  }
-  const data = await response.json();
-  // Accept either a bare array or a wrapped object such as { patients: [...] }.
+/* ----------------------------- endpoints ------------------------- */
+
+const ENDPOINTS = {
+  patients: "/patients",
+  doctors: "/doctors",
+  consultations: "/consultations",
+  metrics: "/health-metrics",
+};
+
+/* ------------------------------ fields --------------------------- *
+ * type: text | email | number | date | select                        *
+ * dynamic: "patients" | "doctors"  -> options built from loaded data *
+ * ================================================================== */
+
+const PATIENT_FIELDS = [
+  { name: "first_name", label: "First Name", type: "text", required: true, placeholder: "John" },
+  { name: "last_name", label: "Last Name", type: "text", required: true, placeholder: "Smith" },
+  { name: "gender", label: "Gender", type: "select", required: true, options: ["Male", "Female", "Other"] },
+  { name: "email", label: "Email", type: "email", required: true, placeholder: "john.smith@test.com" },
+];
+
+const DOCTOR_FIELDS = [
+  { name: "doctor_name", label: "Doctor Name", type: "text", required: true, placeholder: "Dr Ahmed Hassan" },
+  { name: "email", label: "Email", type: "email", required: true, placeholder: "ahmed.hassan@healthcare.com" },
+  { name: "specialization", label: "Specialization", type: "text", required: true, placeholder: "Cardiology" },
+];
+
+const CONSULTATION_FIELDS = [
+  { name: "patient_id", label: "Patient", type: "select", required: true, dynamic: "patients", placeholder: "Select patient" },
+  { name: "doctor_id", label: "Doctor", type: "select", required: true, dynamic: "doctors", placeholder: "Select doctor" },
+  { name: "consultation_date", label: "Consultation Date", type: "date", required: true, default: "today" },
+  { name: "diagnosis", label: "Diagnosis", type: "text", required: true, placeholder: "High Blood Pressure" },
+  { name: "prescription", label: "Prescription", type: "text", placeholder: "Amlodipine 5mg" },
+];
+
+const METRIC_FIELDS = [
+  { name: "patient_id", label: "Patient", type: "select", required: true, dynamic: "patients", placeholder: "Select patient" },
+  { name: "record_date", label: "Record Date", type: "date", required: true, default: "today" },
+  { name: "blood_pressure", label: "Blood Pressure", type: "text", required: true, placeholder: "120/80" },
+  { name: "blood_sugar", label: "Blood Sugar", type: "number", placeholder: "95" },
+  { name: "heart_rate", label: "Heart Rate", type: "number", placeholder: "72" },
+  { name: "weight", label: "Weight (kg)", type: "number", step: "0.1", placeholder: "78.5" },
+];
+
+const PATIENT_COLUMNS = [
+  { key: "patient_id", label: "Patient Id" },
+  { key: "first_name", label: "First Name" },
+  { key: "last_name", label: "Last Name" },
+  { key: "gender", label: "Gender" },
+  { key: "email", label: "Email" },
+];
+
+const DOCTOR_COLUMNS = [
+  { key: "doctor_id", label: "Doctor Id" },
+  { key: "doctor_name", label: "Doctor Name" },
+  { key: "email", label: "Email" },
+  { key: "specialization", label: "Specialization" },
+];
+
+/* ------------------------------ helpers -------------------------- */
+
+function toList(data) {
   if (Array.isArray(data)) return data;
   if (data && typeof data === "object") {
-    const inner = Object.values(data).find((v) => Array.isArray(v));
-    if (inner) return inner;
+    const inner = Object.values(data).find(Array.isArray);
+    return inner || [];
   }
   return [];
 }
 
-/**
- * Live date and time, pinned to the top-right corner of the header.
- * Re-renders once a second and clears its timer when the page unmounts.
- */
+async function getJSON(path, required = false) {
+  let response;
+  try {
+    response = await fetch(`${API_BASE}${path}`);
+  } catch (error) {
+    throw new Error(
+      required
+        ? `Cannot reach the API at ${API_BASE}. Is Flask running? (${error.message})`
+        : `${path} unreachable (${error.message})`
+    );
+  }
+  if (!response.ok) throw new Error(`${path} responded with ${response.status}`);
+  return toList(await response.json());
+}
+
+async function postJSON(path, payload) {
+  let response;
+  try {
+    response = await fetch(`${API_BASE}${path}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+  } catch (error) {
+    throw new Error(`Cannot reach ${API_BASE}${path} (${error.message})`);
+  }
+
+  let body = null;
+  try {
+    body = await response.json();
+  } catch (notJson) {
+    body = null;
+  }
+
+  if (!response.ok) {
+    const detail = body && (body.error || body.message || body.detail);
+    throw new Error(
+      typeof detail === "string"
+        ? detail
+        : `The server rejected the new record (${response.status}). Check the API log.`
+    );
+  }
+  return body;
+}
+
+function isoToday() {
+  const now = new Date();
+  const mm = String(now.getMonth() + 1).padStart(2, "0");
+  const dd = String(now.getDate()).padStart(2, "0");
+  return `${now.getFullYear()}-${mm}-${dd}`;
+}
+
+function blankValues(fields) {
+  const values = {};
+  fields.forEach((field) => {
+    values[field.name] = field.default === "today" ? isoToday() : "";
+  });
+  return values;
+}
+
+function buildPayload(fields, values) {
+  const payload = {};
+  fields.forEach((field) => {
+    const raw = values[field.name];
+    const text = raw === null || raw === undefined ? "" : String(raw).trim();
+    if (!text) return;
+    if (field.type === "number" || field.cast === "int") {
+      const num = Number(text);
+      if (!Number.isNaN(num)) payload[field.name] = num;
+      return;
+    }
+    payload[field.name] = text;
+  });
+  return payload;
+}
+
+function prettyKey(key) {
+  return String(key)
+    .replace(/[_-]+/g, " ")
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
+function formatCell(value) {
+  if (value === null || value === undefined || value === "") return "—";
+  if (typeof value === "boolean") return value ? "Yes" : "No";
+  if (typeof value === "object") return JSON.stringify(value);
+  return String(value);
+}
+
+function deriveColumns(rows) {
+  const keys = new Set();
+  rows.forEach((row) => Object.keys(row || {}).forEach((key) => keys.add(key)));
+  return Array.from(keys)
+    .sort()
+    .map((key) => ({ key, label: prettyKey(key) }));
+}
+
+function rowKey(row, index) {
+  return row.patient_id || row.doctor_id || row.consultation_id || row.metric_id || index;
+}
+
+/* ----------------------------- live clock ------------------------ */
+
 function LiveClock() {
-  const [now, setNow] = useState(() => new Date());
+  const [now, setNow] = useState(new Date());
 
   useEffect(() => {
     const timer = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
 
-  const dateLabel = now.toLocaleDateString("en-GB", {
+  const dateText = now.toLocaleDateString("en-GB", {
     day: "2-digit",
     month: "long",
     year: "numeric",
   });
-
-  const timeLabel = now.toLocaleTimeString("en-GB", {
+  const timeText = now.toLocaleTimeString("en-GB", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",
@@ -68,85 +224,57 @@ function LiveClock() {
   });
 
   return (
-    <div style={{ textAlign: "right", color: FLAG.white, minWidth: "240px" }}>
-      <div style={{ fontSize: "1.05rem", fontWeight: 700, letterSpacing: "0.4px" }}>
-        {dateLabel}
-      </div>
-      <div
-        style={{
-          marginTop: "5px",
-          display: "inline-block",
-          backgroundColor: FLAG.white,
-          color: FLAG.red,
-          fontWeight: 700,
-          padding: "3px 14px",
-          borderRadius: "999px",
-        }}
-      >
-        {timeLabel}
-      </div>
+    <div style={styles.clockBox}>
+      <span style={styles.clockDate}>{dateText}</span>
+      <span style={styles.clockTime}>{timeText}</span>
     </div>
   );
 }
 
-/** Turn "patient_id" into "Patient ID" for column headings. */
-function prettyKey(key) {
-  return String(key)
-    .replace(/_/g, " ")
-    .replace(/\b\w/g, (c) => c.toUpperCase());
+/* ------------------------------ banner --------------------------- */
+
+function Banner({ kind, children }) {
+  const isError = kind === "error";
+  return (
+    <div
+      style={{
+        ...styles.banner,
+        background: isError ? "#FDECEF" : FLAG.greenTint,
+        color: isError ? FLAG.redDark : FLAG.greenDark,
+        border: `1px solid ${isError ? FLAG.redLine : "#BFE0CC"}`,
+      }}
+    >
+      {children}
+    </div>
+  );
 }
 
-/**
- * Generic table. Pass `columns` for a fixed set/order of fields,
- * or pass null to derive the columns from the first row returned.
- */
-function DataTable({ rows, columns, emptyText }) {
-  const keys =
-    columns && columns.length
-      ? columns
-      : rows && rows.length
-      ? Object.keys(rows[0])
-      : [];
+/* ---------------------------- data table ------------------------- */
 
-  if (!rows || !rows.length) {
-    return <p style={{ color: FLAG.red }}>{emptyText || "No records returned."}</p>;
+function DataTable({ rows, columns }) {
+  const cols = columns || deriveColumns(rows);
+
+  if (!rows.length) {
+    return <p style={styles.empty}>No records yet. Use “Add new” to insert the first one.</p>;
   }
 
   return (
-    <table
-      style={{
-        width: "100%",
-        borderCollapse: "collapse",
-        backgroundColor: FLAG.white,
-        border: `1px solid ${FLAG.line}`,
-      }}
-    >
+    <table style={styles.table}>
       <thead>
-        <tr style={{ backgroundColor: FLAG.red, color: FLAG.white }}>
-          {keys.map((key) => (
-            <th key={key} style={thStyle}>
-              {prettyKey(key)}
+        <tr style={{ background: FLAG.red, color: FLAG.white }}>
+          {cols.map((col) => (
+            <th key={col.key} style={thStyle}>
+              {col.label}
             </th>
           ))}
         </tr>
       </thead>
       <tbody>
         {rows.map((row, index) => (
-          <tr
-            key={
-              row.patient_id ??
-              row.doctor_id ??
-              row.consultation_id ??
-              row.metric_id ??
-              index
-            }
-            style={{
-              backgroundColor: index % 2 === 1 ? FLAG.softRed : FLAG.white,
-            }}
-          >
-            {keys.map((key) => (
-              <td key={key} style={tdStyle}>
-                {row[key] === null || row[key] === undefined ? "-" : String(row[key])}
+          <tr key={rowKey(row, index)} style={{ background: index % 2 ? FLAG.redTint : FLAG.white }}>
+            {cols.map((col) => (
+              <td key={col.key} style={tdStyle}>
+                {formatCell(row[col.key])}
               </td>
             ))}
           </tr>
@@ -156,187 +284,307 @@ function DataTable({ rows, columns, emptyText }) {
   );
 }
 
-function Section({ title, rows, columns, emptyText, countLabel }) {
+/* ---------------------------- entry form ------------------------- */
+
+function FieldRow({ field, value, options, onChange }) {
+  const id = `field-${field.name}`;
+  const commonStyle = field.name === "diagnosis" || field.name === "prescription" ? styles.inputWide : styles.input;
+
+  let control;
+  if (field.type === "select") {
+    const list = options || (field.options || []).map((option) => ({ value: option, label: option }));
+    control = (
+      <select id={id} style={commonStyle} value={value} onChange={(event) => onChange(event.target.value)}>
+        <option value="">{field.placeholder || `Select ${field.label}`}</option>
+        {list.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+    );
+  } else {
+    control = (
+      <input
+        id={id}
+        type={field.type}
+        step={field.step}
+        placeholder={field.placeholder}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        style={commonStyle}
+      />
+    );
+  }
+
   return (
-    <section style={{ marginTop: "35px" }}>
-      <h2
-        style={{
-          color: FLAG.green,
-          borderLeft: `6px solid ${FLAG.green}`,
-          paddingLeft: "10px",
-        }}
-      >
-        {title}
-      </h2>
-      <DataTable rows={rows} columns={columns} emptyText={emptyText} />
-      <div
-        style={{
-          marginTop: "12px",
-          color: FLAG.white,
-          backgroundColor: FLAG.green,
-          fontWeight: "bold",
-          textAlign: "center",
-          padding: "8px",
-          borderRadius: "8px",
-        }}
-      >
-        {countLabel}: {rows.length}
+    <label htmlFor={id} style={styles.field}>
+      <span style={styles.fieldLabel}>
+        {field.label}
+        {field.required ? " *" : ""}
+      </span>
+      {control}
+    </label>
+  );
+}
+
+function EntryForm({ title, fields, path, dynamicOptions, onCreated, onCancel }) {
+  const [values, setValues] = useState(() => blankValues(fields));
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [saved, setSaved] = useState("");
+
+  function setValue(name, value) {
+    setValues((prev) => ({ ...prev, [name]: value }));
+    setError("");
+    setSaved("");
+  }
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+
+    const missing = fields.filter((field) => field.required && !String(values[field.name] ?? "").trim());
+    if (missing.length) {
+      setError(`Please fill in: ${missing.map((field) => field.label).join(", ")}.`);
+      return;
+    }
+
+    const badEmail = fields.find(
+      (field) => field.type === "email" && values[field.name] && !/^\S+@\S+\.\S+$/.test(values[field.name])
+    );
+    if (badEmail) {
+      setError(`“${values[badEmail.name]}” is not a valid email address.`);
+      return;
+    }
+
+    setBusy(true);
+    setError("");
+    try {
+      const created = await postJSON(path, buildPayload(fields, values));
+      setSaved(`${title} saved. The table below has been refreshed.`);
+      setValues(blankValues(fields));
+      if (onCreated) await onCreated(created);
+    } catch (submitError) {
+      setError(submitError.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit} style={styles.form}>
+      <div style={styles.formHead}>
+        <span style={styles.formTitle}>New {title}</span>
+        <button type="button" onClick={onCancel} style={styles.linkButton}>
+          Close
+        </button>
+      </div>
+
+      <div style={styles.grid}>
+        {fields.map((field) => (
+          <FieldRow
+            key={field.name}
+            field={field}
+            value={values[field.name]}
+            options={field.dynamic ? dynamicOptions[field.dynamic] : undefined}
+            onChange={(value) => setValue(field.name, value)}
+          />
+        ))}
+      </div>
+
+      {error && <Banner kind="error">{error}</Banner>}
+      {saved && <Banner kind="ok">{saved}</Banner>}
+
+      <div style={styles.formActions}>
+        <button type="submit" disabled={busy} style={styles.saveButton}>
+          {busy ? "Saving…" : `Save ${title}`}
+        </button>
+        <span style={styles.formHint}>POST {API_BASE}
+          {path}</span>
+      </div>
+    </form>
+  );
+}
+
+/* ------------------------------ panel ---------------------------- */
+
+function Panel({ title, rows, columns, entityKey, openForm, onToggleForm, onCreated, dynamicOptions, countLabel }) {
+  const isOpen = openForm === entityKey;
+
+  return (
+    <section style={{ marginTop: "34px" }}>
+      <div style={styles.sectionHead}>
+        <h2 style={styles.sectionTitle}>{title}</h2>
+        <button
+          type="button"
+          onClick={() => onToggleForm(isOpen ? null : entityKey)}
+          style={styles.addButton}
+        >
+          {isOpen ? "Hide form" : `+ Add new`}
+        </button>
+      </div>
+
+      {isOpen && (
+        <EntryForm
+          title={countLabel}
+          fields={
+            entityKey === "patients"
+              ? PATIENT_FIELDS
+              : entityKey === "doctors"
+              ? DOCTOR_FIELDS
+              : entityKey === "consultations"
+              ? CONSULTATION_FIELDS
+              : METRIC_FIELDS
+          }
+          path={ENDPOINTS[entityKey]}
+          dynamicOptions={dynamicOptions}
+          onCreated={onCreated}
+          onCancel={() => onToggleForm(null)}
+        />
+      )}
+
+      <DataTable rows={rows} columns={columns} />
+
+      <div style={styles.totalBand}>
+        Total {countLabel}
+        {": "}
+        {rows.length}
       </div>
     </section>
   );
 }
+
+/* ------------------------------- app ----------------------------- */
 
 function App() {
   const [patients, setPatients] = useState([]);
   const [doctors, setDoctors] = useState([]);
   const [consultations, setConsultations] = useState([]);
   const [metrics, setMetrics] = useState([]);
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [openForm, setOpenForm] = useState(null);
+  const [refreshedAt, setRefreshedAt] = useState(null);
 
-  useEffect(() => {
-    let cancelled = false;
+  const loadAll = useCallback(async () => {
+    setError("");
+    try {
+      const [patientRows, doctorRows, consultationRows, metricRows] = await Promise.all([
+        getJSON(ENDPOINTS.patients, true),
+        getJSON(ENDPOINTS.doctors).catch(() => []),
+        getJSON(ENDPOINTS.consultations).catch(() => []),
+        getJSON(ENDPOINTS.metrics).catch(() => []),
+      ]);
 
-    // Every endpoint gets its own request AND its own handler, and all four are
-    // awaited together. Each setter now receives the data that belongs to it.
-    Promise.all([
-      getJSON("/patients", { required: true }),
-      getJSON("/doctors"),
-      getJSON("/consultations"),
-      getJSON("/health-metrics"),
-    ])
-      .then(([patientsData, doctorsData, consultationsData, metricsData]) => {
-        if (cancelled) return;
-        setPatients(patientsData);
-        setDoctors(doctorsData);
-        setConsultations(consultationsData);
-        setMetrics(metricsData);
-      })
-      .catch((err) => {
-        if (cancelled) return;
-        console.error(err);
-        setError(
-          `Could not reach the API at ${API_BASE}. Check that the Flask server is running and that flask-cors allows this origin (${err.message}).`
-        );
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
+      setPatients(patientRows);
+      setDoctors(doctorRows);
+      setConsultations(consultationRows);
+      setMetrics(metricRows);
+      setRefreshedAt(new Date());
+    } catch (loadError) {
+      setError(loadError.message);
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
+  useEffect(() => {
+    loadAll();
+  }, [loadAll]);
+
+  const dynamicOptions = {
+    patients: patients.map((patient) => {
+      const id = patient.patient_id ?? patient.id;
+      const name = `${patient.first_name ?? ""} ${patient.last_name ?? ""}`.trim();
+      return { value: id, label: name ? `${name} (ID ${id})` : `Patient ${id}` };
+    }),
+    doctors: doctors.map((doctor) => {
+      const id = doctor.doctor_id ?? doctor.id;
+      const name = doctor.doctor_name || doctor.name || "";
+      const spec = doctor.specialization ? ` — ${doctor.specialization}` : "";
+      return { value: id, label: name ? `${name}${spec} (ID ${id})` : `Doctor ${id}` };
+    }),
+  };
+
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        background: `linear-gradient(to bottom, ${FLAG.white} 0%, ${FLAG.softGreen} 100%)`,
-        padding: "30px",
-        fontFamily: "Segoe UI",
-        color: FLAG.ink,
-      }}
-    >
-      <div
-        style={{
-          backgroundColor: FLAG.white,
-          borderRadius: "15px",
-          padding: "25px",
-          border: `1px solid ${FLAG.line}`,
-          borderTop: `6px solid ${FLAG.red}`,
-          boxShadow: "0px 4px 12px rgba(0,0,0,0.2)",
-        }}
-      >
-        {/* Header: title on the left, live date + time in the top-right corner. */}
-        <header
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            flexWrap: "wrap",
-            gap: "15px",
-            backgroundColor: FLAG.red,
-            borderRadius: "12px",
-            padding: "16px 22px",
-          }}
-        >
-          <h1 style={{ color: FLAG.white, margin: 0, fontSize: "1.6rem" }}>
-            🏥 SHAM's Healthcare Patient Monitoring System
-          </h1>
-          <LiveClock />
+    <div style={styles.page}>
+      <div style={styles.card}>
+        <header style={styles.header}>
+          <h1 style={styles.title}>🏥 SHAM&apos;s Healthcare Patient Monitoring System</h1>
+          <div style={styles.headerRight}>
+            <LiveClock />
+            <button type="button" onClick={loadAll} style={styles.refreshButton}>
+              Refresh data
+            </button>
+          </div>
         </header>
+        <div style={styles.flagStripe} />
 
-        {/* Decorative stripe in the order the Omani flag reads: white, red, green. */}
-        <div
-          style={{
-            display: "flex",
-            height: "6px",
-            margin: "10px 0 25px",
-            borderRadius: "3px",
-            overflow: "hidden",
-          }}
-        >
-          <div style={{ flex: 1, backgroundColor: FLAG.white, border: `1px solid ${FLAG.line}` }} />
-          <div style={{ flex: 1, backgroundColor: FLAG.red }} />
-          <div style={{ flex: 1, backgroundColor: FLAG.green }} />
-        </div>
+        <p style={styles.intro}>
+          Every section can take new records: choose <strong>Add new</strong>, complete the marked fields and the
+          entry is posted to the PostgreSQL database behind the Flask API. The table and its total update straight
+          after a save.
+        </p>
 
-        {loading && (
-          <p style={{ textAlign: "center", color: FLAG.green, fontWeight: "bold" }}>
-            Loading data…
-          </p>
-        )}
-
-        {error && (
-          <p
-            style={{
-              color: FLAG.redDark,
-              backgroundColor: FLAG.softRed,
-              border: `1px solid ${FLAG.red}`,
-              borderRadius: "8px",
-              padding: "12px",
-            }}
-          >
-            {error}
-          </p>
-        )}
+        {error && <Banner kind="error">{error}</Banner>}
+        {loading && <p style={styles.empty}>Loading data from {API_BASE}…</p>}
 
         {!loading && (
           <>
-            <Section
+            <Panel
               title="Patient Dashboard"
               rows={patients}
-              columns={["patient_id", "first_name", "last_name", "gender", "email"]}
-              emptyText="No patients returned from /patients."
-              countLabel="Total Patients"
+              columns={PATIENT_COLUMNS}
+              entityKey="patients"
+              countLabel="Patients"
+              openForm={openForm}
+              onToggleForm={setOpenForm}
+              onCreated={loadAll}
+              dynamicOptions={dynamicOptions}
             />
 
-            {/* columns={null} -> the table reads its columns from the API rows,
-                so these three sections work whatever field names the backend uses. */}
-            <Section
+            <Panel
               title="Doctors"
               rows={doctors}
-              columns={null}
-              emptyText="No doctors returned from /doctors."
-              countLabel="Total Doctors"
+              columns={DOCTOR_COLUMNS}
+              entityKey="doctors"
+              countLabel="Doctors"
+              openForm={openForm}
+              onToggleForm={setOpenForm}
+              onCreated={loadAll}
+              dynamicOptions={dynamicOptions}
             />
 
-            <Section
+            <Panel
               title="Consultations"
               rows={consultations}
               columns={null}
-              emptyText="No consultations returned from /consultations."
-              countLabel="Total Consultations"
+              entityKey="consultations"
+              countLabel="Consultations"
+              openForm={openForm}
+              onToggleForm={setOpenForm}
+              onCreated={loadAll}
+              dynamicOptions={dynamicOptions}
             />
 
-            <Section
+            <Panel
               title="Health Metrics"
               rows={metrics}
               columns={null}
-              emptyText="No health metrics returned from /health-metrics."
-              countLabel="Total Health Metrics"
+              entityKey="metrics"
+              countLabel="Health Metrics"
+              openForm={openForm}
+              onToggleForm={setOpenForm}
+              onCreated={loadAll}
+              dynamicOptions={dynamicOptions}
             />
+
+            <p style={styles.footerNote}>
+              {refreshedAt
+                ? `Data last loaded at ${refreshedAt.toLocaleTimeString("en-GB")}.`
+                : "No data loaded yet."}
+            </p>
           </>
         )}
       </div>
@@ -344,18 +592,249 @@ function App() {
   );
 }
 
+/* ------------------------------ styles --------------------------- */
+
+const styles = {
+  page: {
+    minHeight: "100vh",
+    background: `linear-gradient(to bottom, ${FLAG.white} 0%, ${FLAG.white} 70%, ${FLAG.greenTint} 100%)`,
+    padding: "30px",
+    fontFamily: "Segoe UI, Arial, sans-serif",
+    color: FLAG.ink,
+  },
+  card: {
+    backgroundColor: FLAG.white,
+    borderRadius: "15px",
+    boxShadow: "0px 4px 14px rgba(0,0,0,0.15)",
+    overflow: "hidden",
+    border: `1px solid ${FLAG.redLine}`,
+  },
+  header: {
+    background: FLAG.red,
+    padding: "20px 28px",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "20px",
+    flexWrap: "wrap",
+  },
+  title: {
+    margin: 0,
+    color: FLAG.white,
+    fontSize: "26px",
+    fontWeight: 700,
+  },
+  headerRight: {
+    marginLeft: "auto",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "flex-end",
+    gap: "8px",
+  },
+  clockBox: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "flex-end",
+    backgroundColor: FLAG.white,
+    borderRadius: "10px",
+    padding: "8px 14px",
+    minWidth: "200px",
+    boxShadow: "0 2px 6px rgba(0,0,0,0.18)",
+  },
+  clockDate: {
+    color: FLAG.ink,
+    fontSize: "14px",
+    fontWeight: 600,
+  },
+  clockTime: {
+    color: FLAG.red,
+    fontSize: "18px",
+    fontWeight: 700,
+    fontVariantNumeric: "tabular-nums",
+  },
+  refreshButton: {
+    background: "transparent",
+    border: `1px solid ${FLAG.white}`,
+    color: FLAG.white,
+    borderRadius: "20px",
+    padding: "4px 14px",
+    fontSize: "12px",
+    cursor: "pointer",
+  },
+  flagStripe: {
+    height: "6px",
+    display: "flex",
+  },
+  intro: {
+    padding: "22px 28px 0 28px",
+    margin: 0,
+    fontSize: "14px",
+    color: FLAG.inkSoft,
+  },
+  banner: {
+    margin: "18px 28px 0 28px",
+    padding: "12px 16px",
+    borderRadius: "8px",
+    fontSize: "14px",
+  },
+  sectionHead: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: "14px",
+    marginBottom: "12px",
+    flexWrap: "wrap",
+  },
+  sectionTitle: {
+    margin: 0,
+    color: FLAG.green,
+    fontSize: "20px",
+    paddingLeft: "12px",
+    borderLeft: `5px solid ${FLAG.green}`,
+  },
+  addButton: {
+    backgroundColor: FLAG.green,
+    color: FLAG.white,
+    border: "none",
+    borderRadius: "20px",
+    padding: "8px 18px",
+    fontSize: "13px",
+    fontWeight: 600,
+    cursor: "pointer",
+  },
+  form: {
+    border: `1px solid ${FLAG.redLine}`,
+    borderLeft: `5px solid ${FLAG.red}`,
+    borderRadius: "10px",
+    backgroundColor: "#FFFCFC",
+    padding: "18px",
+    marginBottom: "16px",
+  },
+  formHead: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: "14px",
+  },
+  formTitle: {
+    color: FLAG.red,
+    fontWeight: 700,
+    fontSize: "15px",
+  },
+  linkButton: {
+    background: "transparent",
+    border: "none",
+    color: FLAG.inkSoft,
+    fontSize: "13px",
+    cursor: "pointer",
+    textDecoration: "underline",
+  },
+  grid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))",
+    gap: "14px",
+  },
+  field: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "5px",
+  },
+  fieldLabel: {
+    fontSize: "12px",
+    fontWeight: 600,
+    color: FLAG.inkSoft,
+    textTransform: "uppercase",
+    letterSpacing: "0.4px",
+  },
+  input: {
+    padding: "9px 11px",
+    border: `1px solid #CFCFCF`,
+    borderRadius: "6px",
+    fontSize: "14px",
+    color: FLAG.ink,
+    backgroundColor: FLAG.white,
+    width: "100%",
+    boxSizing: "border-box",
+  },
+  inputWide: {
+    padding: "9px 11px",
+    border: `1px solid #CFCFCF`,
+    borderRadius: "6px",
+    fontSize: "14px",
+    color: FLAG.ink,
+    backgroundColor: FLAG.white,
+    width: "100%",
+    boxSizing: "border-box",
+  },
+  formActions: {
+    display: "flex",
+    alignItems: "center",
+    gap: "14px",
+    marginTop: "16px",
+    flexWrap: "wrap",
+  },
+  saveButton: {
+    backgroundColor: FLAG.red,
+    color: FLAG.white,
+    border: "none",
+    borderRadius: "6px",
+    padding: "10px 22px",
+    fontSize: "14px",
+    fontWeight: 600,
+    cursor: "pointer",
+  },
+  formHint: {
+    fontSize: "12px",
+    color: FLAG.inkSoft,
+    wordBreak: "break-all",
+  },
+  table: {
+    width: "100%",
+    borderCollapse: "collapse",
+    backgroundColor: FLAG.white,
+    fontSize: "14px",
+  },
+  totalBand: {
+    display: "inline-block",
+    marginTop: "14px",
+    backgroundColor: FLAG.green,
+    color: FLAG.white,
+    fontWeight: 700,
+    fontSize: "14px",
+    padding: "7px 18px",
+    borderRadius: "6px",
+  },
+  empty: {
+    color: FLAG.inkSoft,
+    fontSize: "14px",
+    padding: "12px 0",
+  },
+  footerNote: {
+    marginTop: "30px",
+    marginBottom: "22px",
+    padding: "0 28px",
+    fontSize: "12px",
+    color: FLAG.inkSoft,
+  },
+};
+
+// flagStripe is filled at runtime with the three flag bands
+styles.flagStripe.background = `linear-gradient(90deg, ${FLAG.red} 0% 25%, ${FLAG.white} 25% 50%, ${FLAG.red} 50% 75%, ${FLAG.green} 75% 100%)`;
+styles.flagStripe.borderTop = `1px solid ${FLAG.redLine}`;
+styles.flagStripe.borderBottom = `1px solid ${FLAG.redLine}`;
+
 const thStyle = {
   padding: "12px",
-  border: `1px solid ${FLAG.redDark}`,
+  border: `1px solid ${FLAG.redLine}`,
   textAlign: "left",
+  fontSize: "13px",
   letterSpacing: "0.3px",
 };
 
 const tdStyle = {
   padding: "12px",
-  border: `1px solid ${FLAG.line}`,
+  border: `1px solid ${FLAG.redLine}`,
   textAlign: "center",
-  color: FLAG.ink,
 };
 
 export default App;
