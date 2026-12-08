@@ -1,4 +1,6 @@
-from flask import Blueprint, jsonify
+from flask import Blueprint, jsonify, request
+from database import db
+
 from models.consultation import Consultation
 from models.patient import Patient
 from models.doctor import Doctor
@@ -8,6 +10,13 @@ consultation_bp = Blueprint(
     __name__
 )
 
+# GET
+def get_consultations():
+    ...
+
+# POST
+def create_consultation():
+    ...
 @consultation_bp.route(
     "/consultations",
     methods=["GET"]
@@ -51,4 +60,28 @@ def get_consultations():
         )
 
     return jsonify(result)
-    
+@consultation_bp.route(
+    "/consultations",
+    methods=["POST"]
+)
+def create_consultation():
+
+    data = request.get_json()
+
+    consultation = Consultation(
+        patient_id=data["patient_id"],
+        doctor_id=data["doctor_id"],
+        consultation_date=data["consultation_date"],
+        diagnosis=data["diagnosis"],
+        prescription=data["prescription"],
+        notes=data["notes"]
+    )
+
+    db.session.add(consultation)
+    db.session.commit()
+
+    return jsonify(
+        {
+            "message": "Consultation created successfully"
+        }
+    ), 201
