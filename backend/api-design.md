@@ -70,3 +70,15 @@ Update Patient
 PUT /patients/{id}
 Delete Patient
 DELETE /patients/{id}
+
+Mark these APIs as implemented:
+✅ GET /patients  
+✅ POST /patients
+✅ GET /doctors
+✅ GET /consultations 
+✅ POST /consultations
+✅ GET /health-metrics 
+✅ POST /health-metrics
+✅ GET /followups 
+✅ GET /diet-plans 
+✅ GET /exercise-plans
