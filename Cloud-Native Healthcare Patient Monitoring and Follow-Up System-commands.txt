@@ -1,0 +1,1574 @@
+PS C:\healthcare-patient-monitoring> git add .
+PS C:\healthcare-patient-monitoring> git commit -m "first commit"
+[main (root-commit) 8f63b30] first commit
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 docs/project-objective.md
+PS C:\healthcare-patient-monitoring> git push -u origin main
+info: please complete authentication in your browser...
+Enumerating objects: 4, done.
+Counting objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 262 bytes | 262.00 KiB/s, done.
+Total 4 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/naseemdba/healthcare-patient-monitoring.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+PS C:\healthcare-patient-monitoring> 
+PS C:\healthcare-patient-monitoring> git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+PS C:\healthcare-patient-monitoring> git fetch origin
+PS C:\healthcare-patient-monitoring> git ls-tree -r --name-only origin/main
+docs/project-objective.md
+PS C:\healthcare-patient-monitoring> foreach ($dir in @("ansible","backend","database","frontend","kubernetes","monitoring","screenshots","terraform")) {    New-Item -Path "$dir\.gitkeep" -ItemType File -Force | Out-Null}
+PS C:\healthcare-patient-monitoring> git add .
+PS C:\healthcare-patient-monitoring> git commit -m "Add project folder structure"
+[main bb7b00e] Add project folder structure
+ 8 files changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 ansible/.gitkeep
+ create mode 100644 backend/.gitkeep
+ create mode 100644 database/.gitkeep
+ create mode 100644 frontend/.gitkeep
+ create mode 100644 kubernetes/.gitkeep
+ create mode 100644 monitoring/.gitkeep
+ create mode 100644 screenshots/.gitkeep
+ create mode 100644 terraform/.gitkeep
+PS C:\healthcare-patient-monitoring> git push
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (4/4), 403 bytes | 201.00 KiB/s, done.
+Total 4 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/naseemdba/healthcare-patient-monitoring.git
+   8f63b30..bb7b00e  main -> main
+PS C:\healthcare-patient-monitoring> 
+PS C:\healthcare-patient-monitoring> git add docs/project-objective.md
+PS C:\healthcare-patient-monitoring> git commit -m "Add project objective statement"
+[main 2cfa943] Add project objective statement
+ 1 file changed, 5 insertions(+)
+PS C:\healthcare-patient-monitoring> git push
+Enumerating objects: 7, done.
+Counting objects: 100% (7/7), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (4/4), 667 bytes | 222.00 KiB/s, done.
+Total 4 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To https://github.com/naseemdba/healthcare-patient-monitoring.git
+   bb7b00e..2cfa943  main -> main
+PS C:\healthcare-patient-monitoring> 
+PS C:\healthcare-patient-monitoring> git add docs/project-objective.md screenshots/github-repository-snapshot1.png
+PS C:\healthcare-patient-monitoring> git commit -m "Add project objective statement and repository screenshot"
+
+[main 27a31e0] Add project objective statement and repository screenshot
+ 2 files changed, 1 deletion(-)
+ create mode 100644 screenshots/github-repository-snapshot1.png
+PS C:\healthcare-patient-monitoring> git push
+Enumerating objects: 10, done.
+Counting objects: 100% (10/10), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (5/5), done.
+Writing objects: 100% (6/6), 204.65 KiB | 20.46 MiB/s, done.
+Total 6 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+To https://github.com/naseemdba/healthcare-patient-monitoring.git
+   2cfa943..27a31e0  main -> main
+PS C:\healthcare-patient-monitoring> 
+
+phase2:
+PS C:\healthcare-patient-monitoring> git add docs/database-design.md 
+PS C:\healthcare-patient-monitoring> git commit -m "Add database design"
+[main 1a1fec9] Add database design
+ 1 file changed, 9 insertions(+)
+ create mode 100644 docs/database-design.md
+PS C:\healthcare-patient-monitoring> git push
+Enumerating objects: 6, done.
+Counting objects: 100% (6/6), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 444 bytes | 444.00 KiB/s, done.
+Total 4 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To https://github.com/naseemdba/healthcare-patient-monitoring.git
+   27a31e0..1a1fec9  main -> main
+PS C:\healthcare-patient-monitoring> 
+PS C:\healthcare-patient-monitoring> git add docs/database-design.md 
+PS C:\healthcare-patient-monitoring> git commit -m "Added database design documentation"
+[main e9358dc] Added database design documentation
+ 1 file changed, 54 insertions(+)
+PS C:\healthcare-patient-monitoring> git push
+Enumerating objects: 7, done.
+Counting objects: 100% (7/7), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 817 bytes | 817.00 KiB/s, done.
+Total 4 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To https://github.com/naseemdba/healthcare-patient-monitoring.git
+   1a1fec9..e9358dc  main -> main
+PS C:\healthcare-patient-monitoring> 
+PS C:\healthcare-patient-monitoring> git add screenshots/github-repository-snapshot2.png
+PS C:\healthcare-patient-monitoring> git commit   
+Aborting commit due to empty commit message.
+PS C:\healthcare-patient-monitoring> git commit -m "Added screeshot2"
+[main a20cbe9] Added screeshot2
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 screenshots/github-repository-snapshot2.png
+PS C:\healthcare-patient-monitoring> git push
+Enumerating objects: 6, done.
+Counting objects: 100% (6/6), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 216.68 KiB | 21.67 MiB/s, done.
+Total 4 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To https://github.com/naseemdba/healthcare-patient-monitoring.git
+   e9358dc..a20cbe9  main -> main
+PS C:\healthcare-patient-monitoring> git add .
+PS C:\healthcare-patient-monitoring> git commit -m "Added ER diagram"
+[main 30cf081] Added ER diagram
+ 3 files changed, 74 insertions(+)
+ create mode 100644 docs/erd-diagram.md
+ create mode 100644 docs/image-1.png
+ create mode 100644 docs/image.png
+PS C:\healthcare-patient-monitoring> git push
+Enumerating objects: 7, done.
+Counting objects: 100% (7/7), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (5/5), done.
+Writing objects: 100% (5/5), 233.41 KiB | 13.73 MiB/s, done.
+Total 5 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To https://github.com/naseemdba/healthcare-patient-monitoring.git
+   a20cbe9..30cf081  main -> main
+PS C:\healthcare-patient-monitoring> 
+PS C:\healthcare-patient-monitoring> git add .
+PS C:\healthcare-patient-monitoring> git commit -m "Added ER diagram"
+[main 30cf081] Added ER diagram
+ 3 files changed, 74 insertions(+)
+ create mode 100644 docs/erd-diagram.md
+ create mode 100644 docs/image-1.png
+ create mode 100644 docs/image.png
+PS C:\healthcare-patient-monitoring> git push
+Enumerating objects: 7, done.
+Counting objects: 100% (7/7), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (5/5), done.
+Writing objects: 100% (5/5), 233.41 KiB | 13.73 MiB/s, done.
+Total 5 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To https://github.com/naseemdba/healthcare-patient-monitoring.git
+   a20cbe9..30cf081  main -> main
+PS C:\healthcare-patient-monitoring> git add docs/sample-data.md
+PS C:\healthcare-patient-monitoring> git commit -m "sample data"
+[main 95e7859] sample data
+ 1 file changed, 17 insertions(+)
+ create mode 100644 docs/sample-data.md
+PS C:\healthcare-patient-monitoring> git push
+Enumerating objects: 6, done.
+Counting objects: 100% (6/6), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 513 bytes | 513.00 KiB/s, done.
+Total 4 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+To https://github.com/naseemdba/healthcare-patient-monitoring.git
+   30cf081..95e7859  main -> main
+PS C:\healthcare-patient-monitoring> git add docs/database-design.md
+PS C:\healthcare-patient-monitoring> git commit -m "database deisgn"
+[main f72893f] database deisgn
+ 1 file changed, 27 insertions(+)
+PS C:\healthcare-patient-monitoring> git push
+Enumerating objects: 7, done.
+Counting objects: 100% (7/7), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 524 bytes | 524.00 KiB/s, done.
+Total 4 (delta 3), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (3/3), completed with 3 local objects.
+To https://github.com/naseemdba/healthcare-patient-monitoring.git
+   95e7859..f72893f  main -> main
+PS C:\healthcare-patient-monitoring> 
+
+phase3:
+PS C:\healthcare-patient-monitoring> docker ps
+failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.
+PS C:\healthcare-patient-monitoring> docker --version
+Docker version 29.7.2, build a7dcaa6
+PS C:\healthcare-patient-monitoring> docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+PS C:\healthcare-patient-monitoring> docker run -d `--name healthcare-postgres `-e POSTGRES_USER=healthadmin `-e POSTGRES_PASSWORD=Welcome123 `-e POSTGRES_DB=healthcaredb `-p 5432:5432 `postgres:16
+Unable to find image 'postgres:16' locally
+16: Pulling from library/postgres
+c362828e9ca3: Pull complete 
+cfa3776983f1: Pull complete 
+9be9d0609035: Pull complete 
+111f378001d9: Pull complete 
+72bd85048465: Pull complete 
+3b9319a24e33: Pull complete 
+cc2ed79b34db: Pull complete 
+34ff39ac908b: Pull complete 
+91d82016f303: Pull complete 
+e91b6b814ba6: Pull complete 
+40748add9f4f: Pull complete 
+1be8baae3c53: Pull complete 
+46e4f78fd254: Pull complete 
+636bc81cf18f: Download complete 
+7aa47411d7c7: Download complete 
+Digest: sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+Status: Downloaded newer image for postgres:16
+15ea9e89bf27a8cf969733fe8d6d22098ec08b0eacc9a9f3ff291550c953a75c
+PS C:\healthcare-patient-monitoring> docker ps
+CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS         PORTS                                         NAMES
+15ea9e89bf27   postgres:16   "docker-entrypoint.s…"   8 seconds ago   Up 7 seconds   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp   healthcare-postgres
+PS C:\healthcare-patient-monitoring> docker ps
+CONTAINER ID   IMAGE         COMMAND                  CREATED          STATUS          PORTS                                         NAMES
+15ea9e89bf27   postgres:16   "docker-entrypoint.s…"   37 seconds ago   Up 36 seconds   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp   healthcare-postgres
+PS C:\healthcare-patient-monitoring> docker logs healthcare-postgres
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+fixing permissions on existing directory /var/lib/postgresql/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... Etc/UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+syncing data to disk ... ok
+
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/data -l logfile start
+
+waiting for server to start....2026-12-02 14:23:06.804 UTC [48] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-02 14:23:06.807 UTC [48] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-02 14:23:06.816 UTC [51] LOG:  database system was shut down at 2026-12-02 14:23:06 UTC
+2026-12-02 14:23:06.821 UTC [48] LOG:  database system is ready to accept connections
+ done
+server started
+CREATE DATABASE
+
+
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+
+waiting for server to shut down....2026-12-02 14:23:06.987 UTC [48] LOG:  received fast shutdown request
+2026-12-02 14:23:06.991 UTC [48] LOG:  aborting any active transactions
+2026-12-02 14:23:06.993 UTC [48] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+2026-12-02 14:23:06.993 UTC [49] LOG:  shutting down
+2026-12-02 14:23:06.997 UTC [49] LOG:  checkpoint starting: shutdown immediate
+2026-12-02 14:23:07.261 UTC [49] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.024 s, sync=0.228 s, total=0.269 s; sync files=301, longest=0.005 s, average=0.001 s; distance=4346 kB, estimate=4346 kB; lsn=0/1943060, redo lsn=0/1943060
+2026-12-02 14:23:07.265 UTC [48] LOG:  database system is shut down
+ done
+server stopped
+
+PostgreSQL init process complete; ready for start up.
+
+2026-12-02 14:23:07.309 UTC [1] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-02 14:23:07.309 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-02 14:23:07.309 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-02 14:23:07.315 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-02 14:23:07.324 UTC [64] LOG:  database system was shut down at 2026-12-02 14:23:07 UTC
+2026-12-02 14:23:07.331 UTC [1] LOG:  database system is ready to accept connections
+PS C:\healthcare-patient-monitoring> docker exec -it healthcare-postgres psql -U healthadmin -d healthcaredb
+psql (16.16 (Debian 16.16-1.pgdg13+1))
+Type "help" for help.
+
+healthcaredb=# SELECT current_database();
+ current_database 
+------------------
+ healthcaredb
+(1 row)
+
+healthcaredb=# SELECT current_user;
+ current_user 
+--------------
+ healthadmin
+(1 row)
+
+healthcaredb=# \q
+
+What's next:
+    Try Docker Debug for seamless, persistent debugging tools in any container or image → docker debug healthcare-postgres
+    Learn more at https://docs.docker.com/go/debug-cli/
+PS C:\healthcare-patient-monitoring> 
+PS C:\healthcare-patient-monitoring> git add .
+PS C:\healthcare-patient-monitoring> git commit -m "sql queries and sample data"
+[main 639e3ad] sql queries and sample data
+ 9 files changed, 305 insertions(+)
+ create mode 100644 database/data/sample_data.sql
+ create mode 100644 database/queries/reporting_queries.sql
+ rename database/schema/{01_create_tables.sql => 01_consultation.sql} (100%)
+ rename database/schema/{01_followup.sql => 02_followup.sql} (100%)
+ rename database/schema/{01_health_metrics.sql => 03_health_metrics.sql} (100%)
+ create mode 100644 database/schema/04_patient.sql
+ create mode 100644 database/schema/05_doctor.sql
+ create mode 100644 database/schema/06_diet_plan.sql
+ create mode 100644 database/schema/07_exercise_plan.sql
+PS C:\healthcare-patient-monitoring> git push
+Enumerating objects: 15, done.
+Counting objects: 100% (15/15), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (10/10), done.
+Writing objects: 100% (12/12), 2.54 KiB | 433.00 KiB/s, done.
+Total 12 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To https://github.com/naseemdba/healthcare-patient-monitoring.git
+   724e27d..639e3ad  main -> main
+PS C:\healthcare-patient-monitoring> 
+PS C:\healthcare-patient-monitoring> python --version
+Python 3.12.10
+PS C:\healthcare-patient-monitoring> 
+PS C:\healthcare-patient-monitoring> git add .
+PS C:\healthcare-patient-monitoring> git commit -m "backend structure"
+[main 72d4120] backend structure
+ 8 files changed, 15 insertions(+)
+ create mode 100644 backend/app.py
+ create mode 100644 backend/config.py
+ create mode 100644 backend/database.py
+ create mode 100644 backend/requirements.txt
+ create mode 100644 backend/routes/consultation_routes.py
+ create mode 100644 backend/routes/doctor_routes.py
+ create mode 100644 backend/routes/patient_routes.py
+ create mode 100644 frontend/REST APIs
+PS C:\healthcare-patient-monitoring> git push
+Enumerating objects: 10, done.
+Counting objects: 100% (9/9), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (7/7), done.
+Writing objects: 100% (7/7), 741 bytes | 370.00 KiB/s, done.
+Total 7 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To https://github.com/naseemdba/healthcare-patient-monitoring.git
+   639e3ad..72d4120  main -> main
+PS C:\healthcare-patient-monitoring> 
+PS C:\healthcare-patient-monitoring> pip install -r requirements.txt
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+ERROR: Could not open requirements file: [Errno 2] No such file or directory: 'requirements.txt'
+PS C:\healthcare-patient-monitoring> cd backend
+PS C:\healthcare-patient-monitoring\backend> ls
+
+
+    Directory: C:\healthcare-patient-monitoring\backend
+
+
+Mode                 LastWriteTime         Length Name                                                                                                             
+----                 -------------         ------ ----                                                                                                             
+d-----         12/3/2026   5:24 PM                models                                                                                                           
+d-----         12/3/2026   5:23 PM                routes                                                                                                           
+-a----         12/2/2026   6:44 PM              0 .gitkeep                                                                                                         
+-a----         12/3/2026   5:20 PM              0 app.py                                                                                                           
+-a----         12/3/2026   5:20 PM              0 config.py                                                                                                        
+-a----         12/3/2026   5:20 PM              0 database.py                                                                                                      
+-a----         12/3/2026   5:25 PM             82 requirements.txt                                                                                                 
+
+
+PS C:\healthcare-patient-monitoring\backend> pip install -r requirements.txt
+Collecting Flask==3.1.0 (from -r requirements.txt (line 1))
+  Downloading flask-3.1.0-py3-none-any.whl.metadata (2.7 kB)
+Collecting psycopg2-binary==2.9.10 (from -r requirements.txt (line 2))
+  Downloading psycopg2_binary-2.9.10-cp312-cp312-win_amd64.whl.metadata (5.0 kB)
+Collecting SQLAlchemy==2.0.38 (from -r requirements.txt (line 3))
+  Downloading SQLAlchemy-2.0.38-cp312-cp312-win_amd64.whl.metadata (9.9 kB)
+Collecting Flask-SQLAlchemy==3.1.1 (from -r requirements.txt (line 4))
+  Downloading flask_sqlalchemy-3.1.1-py3-none-any.whl.metadata (3.4 kB)
+Collecting Werkzeug>=3.1 (from Flask==3.1.0->-r requirements.txt (line 1))
+  Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+Collecting Jinja2>=3.1.2 (from Flask==3.1.0->-r requirements.txt (line 1))
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting itsdangerous>=2.2 (from Flask==3.1.0->-r requirements.txt (line 1))
+  Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+Collecting click>=8.1.3 (from Flask==3.1.0->-r requirements.txt (line 1))
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting blinker>=1.9 (from Flask==3.1.0->-r requirements.txt (line 1))
+  Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+Collecting greenlet!=0.4.17 (from SQLAlchemy==2.0.38->-r requirements.txt (line 3))
+  Downloading greenlet-3.5.6-cp312-cp312-win_amd64.whl.metadata (3.9 kB)
+Collecting typing-extensions>=4.6.0 (from SQLAlchemy==2.0.38->-r requirements.txt (line 3))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting MarkupSafe>=2.0 (from Jinja2>=3.1.2->Flask==3.1.0->-r requirements.txt (line 1))
+  Downloading markupsafe-3.0.4-cp312-cp312-win_amd64.whl.metadata (2.8 kB)
+Downloading flask-3.1.0-py3-none-any.whl (102 kB)
+Downloading psycopg2_binary-2.9.10-cp312-cp312-win_amd64.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 8.2 MB/s eta 0:00:00
+Downloading SQLAlchemy-2.0.38-cp312-cp312-win_amd64.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 2.2 MB/s eta 0:00:00
+Downloading flask_sqlalchemy-3.1.1-py3-none-any.whl (25 kB)
+Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading greenlet-3.5.6-cp312-cp312-win_amd64.whl (324 kB)
+Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+Downloading markupsafe-3.0.4-cp312-cp312-win_amd64.whl (14 kB)
+Installing collected packages: typing-extensions, psycopg2-binary, MarkupSafe, itsdangerous, greenlet, click, blinker, Werkzeug, SQLAlchemy, Jinja2, Flask, Flask-SQLAlchemy
+Successfully installed Flask-3.1.0 Flask-SQLAlchemy-3.1.1 Jinja2-3.1.6 MarkupSafe-3.0.4 SQLAlchemy-2.0.38 Werkzeug-3.1.9 blinker-1.9.0 click-8.5.1 greenlet-3.5.6 itsdangerous-2.2.0 psycopg2-binary-2.9.10 typing-extensions-4.16.0
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+PS C:\healthcare-patient-monitoring\backend> 
+PS C:\healthcare-patient-monitoring\backend>  pip list
+Package           Version
+----------------- -----------
+blinker           1.9.0
+click             8.5.1
+Flask             3.1.0
+Flask-SQLAlchemy  3.1.1
+greenlet          3.5.6
+itsdangerous      2.2.0
+Jinja2            3.1.6
+MarkupSafe        3.0.4
+numpy             2.5.3
+pandas            3.0.6
+pip               25.0.1
+psutil            7.2.2
+psycopg2-binary   2.9.10
+python-dateutil   2.9.0.post0
+six               1.17.0
+SQLAlchemy        2.0.38
+typing_extensions 4.16.0
+tzdata            2026.5
+Werkzeug          3.1.9
+PS C:\healthcare-patient-monitoring\backend> 
+PS C:\healthcare-patient-monitoring\backend> git add .
+PS C:\healthcare-patient-monitoring\backend> git commit -m "backend project initialization"
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+PS C:\healthcare-patient-monitoring\backend> git push
+Everything up-to-date
+PS C:\healthcare-patient-monitoring\backend> cd ../
+PS C:\healthcare-patient-monitoring> git push
+Everything up-to-date
+PS C:\healthcare-patient-monitoring> git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+PS C:\healthcare-patient-monitoring> 
+PS C:\healthcare-patient-monitoring> git add .
+PS C:\healthcare-patient-monitoring> git commit -m "backend api design md"
+[main f32bb90] backend api design md
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename frontend/REST APIs => backend/api-design.md (86%)
+PS C:\healthcare-patient-monitoring> git push
+Enumerating objects: 6, done.
+Counting objects: 100% (6/6), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 416 bytes | 416.00 KiB/s, done.
+Total 4 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+To https://github.com/naseemdba/healthcare-patient-monitoring.git
+   72d4120..f32bb90  main -> main
+PS C:\healthcare-patient-monitoring> git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+PS C:\healthcare-patient-monitoring> 
+
+ Directory: C:\healthcare-patient-monitoring\backend
+
+
+Mode                 LastWriteTime         Length Name                                                                                                             
+----                 -------------         ------ ----                                                                                                             
+d-----         12/3/2026   5:24 PM                models                                                                                                           
+d-----         12/3/2026   5:23 PM                routes                                                                                                           
+-a----         12/2/2026   6:44 PM              0 .gitkeep                                                                                                         
+-a----         12/3/2026   5:49 PM            125 api-design.md                                                                                                    
+-a----         12/3/2026   6:34 PM            373 app.py                                                                                                           
+-a----         12/3/2026   6:33 PM            195 config.py                                                                                                        
+-a----         12/3/2026   6:33 PM             79 database.py                                                                                                      
+-a----         12/3/2026   5:25 PM             82 requirements.txt                                                                                                 
+
+
+PS C:\healthcare-patient-monitoring\backend> git add .
+PS C:\healthcare-patient-monitoring\backend> git commit -m "backend code1" 
+[main 83353a2] backend code1
+ 3 files changed, 36 insertions(+)
+PS C:\healthcare-patient-monitoring\backend> git push
+Enumerating objects: 11, done.
+Counting objects: 100% (9/9), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (6/6), done.
+Writing objects: 100% (6/6), 966 bytes | 322.00 KiB/s, done.
+Total 6 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To https://github.com/naseemdba/healthcare-patient-monitoring.git
+   f32bb90..83353a2  main -> main
+PS C:\healthcare-patient-monitoring\backend> 
+PS C:\healthcare-patient-monitoring\backend> docker exec -it healthcare-postgres psql -U healthadmin -d healthcaredb
+psql (16.16 (Debian 16.16-1.pgdg13+1))
+Type "help" for help.
+
+healthcaredb=# \dt 
+               List of relations
+ Schema |      Name      | Type  |    Owner    
+--------+----------------+-------+-------------
+ public | consultation   | table | healthadmin
+ public | diet_plan      | table | healthadmin
+ public | doctor         | table | healthadmin
+ public | exercise_plan  | table | healthadmin
+ public | followup       | table | healthadmin
+ public | health_metrics | table | healthadmin
+ public | patient        | table | healthadmin
+(7 rows)
+
+healthcaredb=# \conninfo
+You are connected to database "healthcaredb" as user "healthadmin" via socket in "/var/run/postgresql" at port "5432".
+healthcaredb=# select current_user;
+ current_user 
+--------------
+ healthadmin
+(1 row)
+
+healthcaredb=# \q
+
+What's next:
+    Try Docker Debug for seamless, persistent debugging tools in any container or image → docker debug healthcare-postgres
+    Learn more at https://docs.docker.com/go/debug-cli/
+PS C:\healthcare-patient-monitoring\backend> ls
+
+
+    Directory: C:\healthcare-patient-monitoring\backend
+
+
+Mode                 LastWriteTime         Length Name                                                                                                             
+----                 -------------         ------ ----                                                                                                             
+d-----         12/3/2026   6:49 PM                models                                                                                                           
+d-----         12/3/2026   5:23 PM                routes                                                                                                           
+d-----         12/3/2026   6:42 PM                __pycache__                                                                                                      
+-a----         12/2/2026   6:44 PM              0 .gitkeep                                                                                                         
+-a----         12/3/2026   5:49 PM            125 api-design.md                                                                                                    
+-a----         12/3/2026   6:50 PM            601 app.py                                                                                                           
+-a----         12/3/2026   7:00 PM            176 config.py                                                                                                        
+-a----         12/3/2026   6:33 PM             79 database.py                                                                                                      
+-a----         12/3/2026   5:25 PM             82 requirements.txt                                                                                                 
+-a----         12/3/2026   7:02 PM            285 test_db.py                                                                                                       
+
+
+PS C:\healthcare-patient-monitoring\backend> python test_db.py                 
+Error: connection to server at "localhost" (::1), port 5432 failed: FATAL:  password authentication failed for user "healthadmin"
+
+PS C:\healthcare-patient-monitoring\backend>
+
+PS C:\healthcare-patient-monitoring\backend> docker exec -it healthcare-postgres psql -U healthadmin -d healthcaredb
+psql (16.16 (Debian 16.16-1.pgdg13+1))
+Type "help" for help.
+
+healthcaredb=# ALTER USER healthadmin WITH PASSWORD 'Welcome123';
+ALTER ROLE
+healthcaredb=# \password healthadmin
+Enter new password for user "healthadmin": 
+Enter it again: 
+healthcaredb=# \q
+
+What's next:
+    Try Docker Debug for seamless, persistent debugging tools in any container or image → docker debug healthcare-postgres
+    Learn more at https://docs.docker.com/go/debug-cli/
+PS C:\healthcare-patient-monitoring\backend> python test_db.py
+Error: connection to server at "localhost" (::1), port 5432 failed: FATAL:  password authentication failed for user "healthadmin"
+
+PS C:\healthcare-patient-monitoring\backend> docker exec -it healthcare-postgres psql -U healthadmin -d healthcaredb
+psql (16.16 (Debian 16.16-1.pgdg13+1))
+Type "help" for help.
+
+healthcaredb=# SELECT usename FROM pg_user;
+   usename   
+-------------
+ healthadmin
+(1 row)
+
+healthcaredb=# select current_database();
+ current_database 
+------------------
+ healthcaredb
+(1 row)
+
+healthcaredb=#  
+=============================
+PS C:\WINDOWS\system32> docker exec -it healthcare-postgres psql -U healthadmin -d healthcaredb -c "\du"
+                              List of roles
+  Role name  |                         Attributes
+-------------+------------------------------------------------------------
+ healthadmin | Superuser, Create role, Create DB, Replication, Bypass RLS
+
+
+What's next:
+    Try Docker Debug for seamless, persistent debugging tools in any container or image → docker debug healthcare-postgres
+    Learn more at https://docs.docker.com/go/debug-cli/
+PS C:\WINDOWS\system32> docker port healthcare-postgres
+5432/tcp -> 0.0.0.0:5432
+5432/tcp -> [::]:5432
+PS C:\WINDOWS\system32> docker exec -it healthcare-postgres psql -U healthadmin -d healthcaredb -c "SHOW password_encryption;"
+ password_encryption
+---------------------
+ scram-sha-256
+(1 row)
+
+
+What's next:
+    Try Docker Debug for seamless, persistent debugging tools in any container or image → docker debug healthcare-postgres
+    Learn more at https://docs.docker.com/go/debug-cli/
+PS C:\WINDOWS\system32> docker inspect healthcare-postgres
+[
+    {
+        "Id": "15ea9e89bf27a8cf969733fe8d6d22098ec08b0eacc9a9f3ff291550c953a75c",
+        "Created": "2026-12-02T14:23:04.729092231Z",
+        "Path": "docker-entrypoint.sh",
+        "Args": [
+            "postgres"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 469,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-03T10:57:45.342176092Z",
+            "FinishedAt": "2026-12-03T10:57:37.781116846Z"
+        },
+        "Image": "sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a",
+        "ResolvConfPath": "/var/lib/docker/containers/15ea9e89bf27a8cf969733fe8d6d22098ec08b0eacc9a9f3ff291550c953a75c/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/15ea9e89bf27a8cf969733fe8d6d22098ec08b0eacc9a9f3ff291550c953a75c/hostname",
+        "HostsPath": "/var/lib/docker/containers/15ea9e89bf27a8cf969733fe8d6d22098ec08b0eacc9a9f3ff291550c953a75c/hosts",
+        "LogPath": "/var/lib/docker/containers/15ea9e89bf27a8cf969733fe8d6d22098ec08b0eacc9a9f3ff291550c953a75c/15ea9e89bf27a8cf969733fe8d6d22098ec08b0eacc9a9f3ff291550c953a75c-json.log",
+        "Name": "/healthcare-postgres",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "bridge",
+            "PortBindings": {
+                "5432/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "5432"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                26,
+                110
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": [],
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "8e277120dab56e9608003f85692d04f9d23b670c5e71feb6e099113152123e1f",
+                "Source": "/var/lib/docker/volumes/8e277120dab56e9608003f85692d04f9d23b670c5e71feb6e099113152123e1f/_data",
+                "Destination": "/var/lib/postgresql/data",
+                "Driver": "local",
+                "Mode": "",
+                "RW": true,
+                "Propagation": ""
+            }
+        ],
+        "Config": {
+            "Hostname": "15ea9e89bf27",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "ExposedPorts": {
+                "5432/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "POSTGRES_USER=healthadmin",
+                "POSTGRES_PASSWORD=Welcome123",
+                "POSTGRES_DB=healthcaredb",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/16/bin",
+                "GOSU_VERSION=1.20",
+                "LANG=en_US.utf8",
+                "PG_MAJOR=16",
+                "PG_VERSION=16.16-1.pgdg13+1",
+                "PGDATA=/var/lib/postgresql/data"
+            ],
+            "Cmd": [
+                "postgres"
+            ],
+            "Image": "postgres:16",
+            "Volumes": {
+                "/var/lib/postgresql/data": {}
+            },
+            "WorkingDir": "",
+            "Entrypoint": [
+                "docker-entrypoint.sh"
+            ],
+            "Labels": {},
+            "StopSignal": "SIGINT"
+        },
+        "NetworkSettings": {
+            "SandboxID": "9262ee712446a31f2994698e3a919bf047a79212a99cb16e4a0a2ba1ae5ba602",
+            "SandboxKey": "/var/run/docker/netns/9262ee712446",
+            "Ports": {
+                "5432/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "5432"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "5432"
+                    }
+                ]
+            },
+            "Networks": {
+                "bridge": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "96fa18e92c1eade55360ab1e85f3d3b25287310c8f154646c3861c5d48ac023c",
+                    "EndpointID": "89a8b623bdfb55f80c8eae588f4ab9afa0f71497c8ec7fa8a22291a89551eab2",
+                    "Gateway": "172.17.0.1",
+                    "IPAddress": "172.17.0.2",
+                    "MacAddress": "32:a4:db:bf:c3:bd",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": null
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:e8a7960781a4aeb21928aa4565124f0e469bd27e0bcc4321d8b9102145312f84",
+            "size": 3440,
+            "annotations": {
+                "com.docker.official-images.bashbrew.arch": "amd64",
+                "org.opencontainers.image.base.digest": "sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d",
+                "org.opencontainers.image.base.name": "debian:trixie-slim",
+                "org.opencontainers.image.created": "2026-11-24T04:30:19Z",
+                "org.opencontainers.image.revision": "ac9627dcf544a8454f212a12ddeebfcdc0803d3e",
+                "org.opencontainers.image.source": "https://github.com/docker-library/postgres.git#ac9627dcf544a8454f212a12ddeebfcdc0803d3e:16/trixie",
+                "org.opencontainers.image.url": "https://hub.docker.com/_/postgres",
+                "org.opencontainers.image.version": "16.16"
+            },
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    }
+]
+PS C:\WINDOWS\system32>
+PS C:\WINDOWS\system32> docker exec -it healthcare-postgres psql -U healthadmin -d healthcaredb -c "\conninfo"
+You are connected to database "healthcaredb" as user "healthadmin" via socket in "/var/run/postgresql" at port "5432".
+
+What's next:
+    Try Docker Debug for seamless, persistent debugging tools in any container or image → docker debug healthcare-postgres
+    Learn more at https://docs.docker.com/go/debug-cli/
+PS C:\WINDOWS\system32> docker exec -it healthcare-postgres psql -h 127.0.0.1 -U healthadmin -d healthcaredb
+psql (16.16 (Debian 16.16-1.pgdg13+1))
+Type "help" for help.
+
+healthcaredb=#
+==========================================
+
+PS C:\healthcare-patient-monitoring\database> docker exec healthcare-postgres pg_dump -U healthadmin healthcaredb > healthcaredb_backup.sql
+PS C:\healthcare-patient-monitoring\database> docker ps
+CONTAINER ID   IMAGE         COMMAND                  CREATED        STATUS       PORTS                                         NAMES
+15ea9e89bf27   postgres:16   "docker-entrypoint.s…"   24 hours ago   Up 3 hours   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp   healthcare-postgres
+PS C:\healthcare-patient-monitoring\database> docker stop healthcare-postgres
+healthcare-postgres
+PS C:\healthcare-patient-monitoring\database> docker rm healthcare-postgres
+healthcare-postgres
+PS C:\healthcare-patient-monitoring\database> docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+PS C:\healthcare-patient-monitoring\database> docker volume rm 8e277120dab56e9608003f85692d04f9d23b670c5e71feb6e099113152123e1f
+8e277120dab56e9608003f85692d04f9d23b670c5e71feb6e099113152123e1f
+PS C:\healthcare-patient-monitoring\database>    
+PS C:\healthcare-patient-monitoring\database> docker run -d `--name healthcare-postgres `-e POSTGRES_USER=healthadmin `-e POSTGRES_PASSWORD=HealthCare123 `-e POSTGRES_DB=healthcaredb `-p 5432:5432 `postgres:16
+38bbcb8d0c05818968c3edb89b31b09cf5f2fe3e32ac636b35b9e0c02c00e61a
+PS C:\healthcare-patient-monitoring\database> docker ps
+CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS         PORTS                                         NAMES
+38bbcb8d0c05   postgres:16   "docker-entrypoint.s…"   7 seconds ago   Up 6 seconds   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp   healthcare-postgres
+PS C:\healthcare-patient-monitoring\database> 
+PS C:\healthcare-patient-monitoring\database> docker logs healthcare-postgres
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+fixing permissions on existing directory /var/lib/postgresql/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... Etc/UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+initdb: warning: enabling "trust" authentication for local connections
+syncing data to disk ... ok
+
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/data -l logfile start
+
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+waiting for server to start....2026-12-03 14:23:12.397 UTC [48] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-03 14:23:12.400 UTC [48] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-03 14:23:12.412 UTC [51] LOG:  database system was shut down at 2026-12-03 14:23:11 UTC
+2026-12-03 14:23:12.420 UTC [48] LOG:  database system is ready to accept connections
+ done
+server started
+CREATE DATABASE
+
+
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+
+waiting for server to shut down....2026-12-03 14:23:12.596 UTC [48] LOG:  received fast shutdown request
+2026-12-03 14:23:12.599 UTC [48] LOG:  aborting any active transactions
+2026-12-03 14:23:12.601 UTC [48] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+2026-12-03 14:23:12.601 UTC [49] LOG:  shutting down
+2026-12-03 14:23:12.604 UTC [49] LOG:  checkpoint starting: shutdown immediate
+2026-12-03 14:23:12.814 UTC [49] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.021 s, sync=0.180 s, total=0.214 s; sync files=301, longest=0.004 s, average=0.001 s; distance=4346 kB, estimate=4346 kB; lsn=0/1943060, redo lsn=0/1943060
+2026-12-03 14:23:12.818 UTC [48] LOG:  database system is shut down
+ done
+server stopped
+
+PostgreSQL init process complete; ready for start up.
+
+2026-12-03 14:23:12.934 UTC [1] LOG:  starting PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-03 14:23:12.935 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-03 14:23:12.935 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-03 14:23:12.941 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-03 14:23:12.950 UTC [64] LOG:  database system was shut down at 2026-12-03 14:23:12 UTC
+2026-12-03 14:23:12.956 UTC [1] LOG:  database system is ready to accept connections
+PS C:\healthcare-patient-monitoring\database> 
+PS C:\healthcare-patient-monitoring\backend> git add .
+PS C:\healthcare-patient-monitoring\backend> git commit -m "Implemented GET patients REST API"
+[main 3356991] Implemented GET patients REST API
+ 8 files changed, 36 insertions(+), 7 deletions(-)
+ create mode 100644 backend/models/__pycache__/patient.cpython-312.pyc
+ create mode 100644 backend/routes/__pycache__/patient_routes.cpython-312.pyc
+PS C:\healthcare-patient-monitoring\backend> git push
+Enumerating objects: 27, done.
+Counting objects: 100% (27/27), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (16/16), done.
+Writing objects: 100% (16/16), 3.02 KiB | 772.00 KiB/s, done.
+Total 16 (delta 6), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (6/6), completed with 6 local objects.
+To https://github.com/naseemdba/healthcare-patient-monitoring.git
+   58da51b..3356991  main -> main
+PS C:\healthcare-patient-monitoring\backend> 
+
+
+PS C:\healthcare-patient-monitoring> git rm -r --cached backend\models\__pycache__
+rm 'backend/models/__pycache__/patient.cpython-312.pyc'
+PS C:\healthcare-patient-monitoring> git rm -r --cached backend\routes\__pycache__
+rm 'backend/routes/__pycache__/patient_routes.cpython-312.pyc'
+PS C:\healthcare-patient-monitoring> git add .
+PS C:\healthcare-patient-monitoring> git commit -m "Added gitignore and removed cache files"
+[main bc00328] Added gitignore and removed cache files
+ 5 files changed, 4 insertions(+)
+ create mode 100644 .gitignore
+ delete mode 100644 backend/models/__pycache__/patient.cpython-312.pyc
+ delete mode 100644 backend/routes/__pycache__/patient_routes.cpython-312.pyc
+ create mode 100644 database/healthcaredb_backup.sql
+ create mode 100644 screenshots/api-error1.png
+PS C:\healthcare-patient-monitoring> git push
+Enumerating objects: 16, done.
+Counting objects: 100% (16/16), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (8/8), done.
+Writing objects: 100% (10/10), 43.99 KiB | 11.00 MiB/s, done.
+Total 10 (delta 4), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (4/4), completed with 4 local objects.
+To https://github.com/naseemdba/healthcare-patient-monitoring.git  
+   3356991..bc00328  main -> main
+PS C:\healthcare-patient-monitoring> 
+
+PS C:\healthcare-patient-monitoring\backend> git add .
+PS C:\healthcare-patient-monitoring\backend> git commit -m "consultations details"
+[main cd2e7a3] consultations details
+ 3 files changed, 70 insertions(+), 1 deletion(-)
+ create mode 100644 backend/models/consultation.py
+PS C:\healthcare-patient-monitoring\backend> git push
+Enumerating objects: 14, done.
+Counting objects: 100% (14/14), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (8/8), done.
+Writing objects: 100% (8/8), 1.21 KiB | 1.21 MiB/s, done.
+Total 8 (delta 3), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (3/3), completed with 3 local objects.
+To https://github.com/naseemdba/healthcare-patient-monitoring.git
+   fb26207..cd2e7a3  main -> main
+PS C:\healthcare-patient-monitoring\backend> 
+
+PS C:\healthcare-patient-monitoring\backend> python test_db.py
+Error: connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "healthadmin"
+
+PS C:\healthcare-patient-monitoring\backend> python test_db.py
+Error: connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "healthadmin"
+PS C:\WINDOWS\system32> netstat -ano | findstr :5432
+  TCP    0.0.0.0:5432           0.0.0.0:0              LISTENING       6860
+  TCP    0.0.0.0:5432           0.0.0.0:0              LISTENING       22660
+  TCP    [::]:5432              [::]:0                 LISTENING       6860
+  TCP    [::]:5432              [::]:0                 LISTENING       22660
+PS C:\WINDOWS\system32> Get-Service | findstr postgres
+Running  postgresql-x64-16  postgresql-x64-16 - PostgreSQL Serv...
+PS C:\WINDOWS\system32> tasklist /FI "PID eq 6724"^C
+PS C:\WINDOWS\system32> tasklist /FI "PID eq 6860"
+
+Image Name                     PID Session Name        Session#    Mem Usage
+========================= ======== ================ =========== ============
+postgres.exe                  6860 Services                   0     15,988 K
+PS C:\WINDOWS\system32> tasklist /FI "PID eq 22660"
+
+Image Name                     PID Session Name        Session#    Mem Usage
+========================= ======== ================ =========== ============
+com.docker.backend.exe       22660 Console                    1    163,284 K
+PS C:\WINDOWS\system32> net stop postgresql-x64-16
+The postgresql-x64-16 - PostgreSQL Server 16 service is stopping.
+The postgresql-x64-16 - PostgreSQL Server 16 service was stopped successfully.
+
+PS C:\WINDOWS\system32> netstat -ano | findstr :5432
+  TCP    0.0.0.0:5432           0.0.0.0:0              LISTENING       22660
+  TCP    [::]:5432              [::]:0                 LISTENING       22660
+PS C:\WINDOWS\system32> docker ps
+CONTAINER ID   IMAGE         COMMAND                  CREATED      STATUS       PORTS                                         NAMES
+38bbcb8d0c05   postgres:16   "docker-entrypoint.s…"   4 days ago   Up 2 hours   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp   healthcare-postgres
+PS C:\WINDOWS\system32>
+
+PS C:\healthcare-patient-monitoring\backend> python test_db.py
+Database Connected Successfully
+PS C:\healthcare-patient-monitoring\backend> 
+PS C:\WINDOWS\system32> Get-Service postgresql-x64-16
+
+Status   Name               DisplayName
+------   ----               -----------
+Stopped  postgresql-x64-16  postgresql-x64-16 - PostgreSQL Serv...
+
+
+PS C:\WINDOWS\system32> net start postgresql-x64-16
+The postgresql-x64-16 - PostgreSQL Server 16 service is starting.
+The postgresql-x64-16 - PostgreSQL Server 16 service could not be started.
+
+The service did not report an error.
+
+More help is available by typing NET HELPMSG 3534.
+
+PS C:\WINDOWS\system32> net status postgresql-x64-16
+The syntax of this command is:
+
+NET
+    [ ACCOUNTS | COMPUTER | CONFIG | CONTINUE | FILE | GROUP | HELP |
+      HELPMSG | LOCALGROUP | PAUSE | SESSION | SHARE | START |
+      STATISTICS | STOP | TIME | USE | USER | VIEW ]
+PS C:\WINDOWS\system32>
+PS C:\WINDOWS\system32> Set-Service -Name postgresql-x64-16 -StartupType Manual
+PS C:\WINDOWS\system32> Get-Service postgresql-x64-16
+
+Status   Name               DisplayName
+------   ----               -----------
+Stopped  postgresql-x64-16  postgresql-x64-16 - PostgreSQL Serv...
+
+
+PS C:\WINDOWS\system32> Get-Service | findstr postgres
+Stopped  postgresql-x64-16  postgresql-x64-16 - PostgreSQL Serv...
+PS C:\WINDOWS\system32> Set-Service -Name postgresql-x64-16 -StartupType Manual
+PS C:\WINDOWS\system32> Get-Service postgresql-x64-16
+
+Status   Name               DisplayName
+------   ----               -----------
+Stopped  postgresql-x64-16  postgresql-x64-16 - PostgreSQL Serv...
+
+
+PS C:\WINDOWS\system32> net start postgresql-x64-16
+The postgresql-x64-16 - PostgreSQL Server 16 service is starting.
+The postgresql-x64-16 - PostgreSQL Server 16 service could not be started.
+
+The service did not report an error.
+
+More help is available by typing NET HELPMSG 3534.
+
+PS C:\WINDOWS\system32> Get-Service postgresql-x64-16
+
+Status   Name               DisplayName
+------   ----               -----------
+Stopped  postgresql-x64-16  postgresql-x64-16 - PostgreSQL Serv...
+===========================================================================================================
+Excellent! 🎉
+
+This is exactly what we wanted:
+
+python test_db.py
+Database Connected Successfully
+
+
+✅ PostgreSQL Docker is reachable
+
+✅ Username/password are correct
+
+✅ psycopg2 connectivity works
+
+✅ Windows PostgreSQL service is no longer interfering
+
+✅ config.py looks correct
+
+Now We Know the Real Situation
+
+Earlier Flask was probably started when:
+
+Windows PostgreSQL was interfering
+SQLAlchemy had the old connection state
+Routes were being modified
+
+Now we have a clean environment.
+
+Next Step
+
+Restart Flask completely.
+
+Stop Flask if it is still running:
+
+CTRL + C
+
+
+Start it again:
+
+cd C:\healthcare-patient-monitoring\backend
+
+python app.py
+
+Test in Order
+1. Database Test
+http://127.0.0.1:5000/db-test
+
+
+Expected:
+
+{
+  "database": "Connected"
+}
+
+2. Patients API
+http://127.0.0.1:5000/patients
+
+
+Expected:
+
+[
+  ...
+]
+
+
+with your 3 patients.
+
+3. Doctors API
+http://127.0.0.1:5000/doctors
+
+
+Expected:
+
+[
+  ...
+]
+
+
+with the 2 doctors.
+
+4. Consultations API
+http://127.0.0.1:5000/consultations
+
+
+Expected:
+
+[
+  ...
+]
+
+
+with consultation data.
+
+If Any Endpoint Fails
+
+Do not send the long HTML traceback.
+
+Just send:
+
+Flask terminal output
+
+
+or
+
+first 10 lines of the error
+
+
+and we'll fix it.
+
+Current Project Status
+Database Layer
+
+✅ Complete
+
+Docker PostgreSQL
+
+✅ Complete
+
+Backup/Restore
+
+✅ Complete
+
+Flask Backend
+
+✅ Running
+
+API Documentation
+
+✅ Complete
+
+GET APIs
+
+✅ Registered
+
+PostgreSQL Authentication
+
+✅ Fixed
+
+Goal for Today
+
+Let's confirm these three work again:
+
+/patients
+/doctors
+/consultations
+
+
+After that, we'll implement real database-backed versions of:
+
+/health-metrics
+/followups
+/diet-plans
+/exercise-plans
+
+
+Right now those routes only return:
+
+{
+  "status": "working"
+}
+
+
+The next step is to make them pull data from PostgreSQL just like /patients and /consultations.
+
+So first restart Flask and test:
+
+/db-test
+/patients
+/doctors
+/consultations
+
+
+Tell me the results, and we'll continue from there. 🚀
+===================================================================
+Good catch, Naseem. Let's slow down and fix this properly.
+
+The error is:
+
+NameError: name 'patient_bp' is not defined
+
+
+This means you placed the new POST route before the blueprint was created.
+
+Let's Check patient_routes.py
+
+It should look like this structure:
+
+from flask import Blueprint, jsonify, request
+
+from database import db
+from models.patient import Patient
+
+patient_bp = Blueprint(
+    "patient_bp",
+    __name__
+)
+
+@patient_bp.route("/patients", methods=["GET"])
+def get_patients():
+
+    patients = Patient.query.all()
+
+    result = []
+
+    for patient in patients:
+
+        result.append(
+            {
+                "patient_id": patient.patient_id,
+                "first_name": patient.first_name,
+                "last_name": patient.last_name,
+                "gender": patient.gender,
+                "phone": patient.phone,
+                "email": patient.email
+            }
+        )
+
+    return jsonify(result)
+
+
+@patient_bp.route("/patients", methods=["POST"])
+def create_patient():
+
+    data = request.get_json()
+
+    patient = Patient(
+        first_name=data["first_name"],
+        last_name=data["last_name"],
+        gender=data["gender"],
+        phone=data["phone"],
+        email=data["email"]
+    )
+
+    db.session.add(patient)
+    db.session.commit()
+
+    return jsonify(
+        {
+            "message": "Patient created successfully"
+        }
+    ), 201
+
+What Likely Happened
+
+You probably added:
+
+@patient_bp.route("/patients", methods=["POST"])
+
+
+at the very top of the file before:
+
+patient_bp = Blueprint(...)
+
+
+Python reads top to bottom, so when it sees:
+
+@patient_bp.route(...)
+
+
+it doesn't know what patient_bp is yet.
+
+Next Step
+
+Show me the entire contents of:
+
+backend/routes/patient_routes.py
+
+
+Don't summarize it.
+
+Copy and paste the whole file.
+
+I'll point out the exact line to move or fix.
+
+Why the POST Test Failed
+
+This failure is expected:
+
+Unable to connect to remote server
+
+
+because Flask never started successfully:
+
+NameError: name 'patient_bp' is not defined
+
+
+So there was no application listening on:
+
+http://127.0.0.1:5000
+
+
+Let's fix patient_routes.py first, get Flask running again, and then test POST /patients. We are very close. 🚀
+
+PS C:\WINDOWS\system32>
+PS C:\WINDOWS\system32>
+PS C:\WINDOWS\system32>
+PS C:\WINDOWS\system32> $body = @{
+>>  first_name = "Naseem"
+>>  last_name = "Sheikh"
+>>  gender = "Male"
+>>  phone = "9999999999"
+>>  email = "naseem@test.com"
+>> } | ConvertTo-Json
+PS C:\WINDOWS\system32>
+PS C:\WINDOWS\system32> Invoke-RestMethod `
+>> -Uri "http://127.0.0.1:5000/patients" `
+>> -Method POST `
+>> -Body $body `
+>> -ContentType "application/json"
+
+message
+-------
+Patient created successfully
+
+
+PS C:\WINDOWS\system32> $body = @{
+>>  patient_id = 4
+>>  doctor_id = 1
+>>  consultation_date = "2026-12-08"
+>>  diagnosis = "Routine Health Check"
+>>  prescription = "Vitamin D"
+>>  notes = "Follow healthy diet and walking"
+>> } | ConvertTo-Json
+PS C:\WINDOWS\system32>
+PS C:\WINDOWS\system32> Invoke-RestMethod `
+>> -Uri "http://127.0.0.1:5000/consultations" `
+>> -Method POST `
+>> -Body $body `
+>> -ContentType "application/json"
+
+message
+-------
+Consultation created successfully
+
+
+PS C:\WINDOWS\system32> {
+>>   "patient_id": 4,
+>>   "weight": 78.5,
+>>   "blood_pressure": "120/80",
+>>   "blood_sugar": 95,
+>>   "heart_rate": 72,
+>>   "record_date": "2026-12-08"
+>> }
+At line:2 char:15
++   "patient_id": 4,
++               ~
+Unexpected token ':' in expression or statement.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : UnexpectedToken
+
+PS C:\WINDOWS\system32> $body = @{
+>>  patient_id = 4
+>>  weight = 78.5
+>>  blood_pressure = "120/80"
+>>  blood_sugar = 95
+>>  heart_rate = 72
+>>  record_date = "2026-12-08"
+>> } | ConvertTo-Json
+PS C:\WINDOWS\system32>
+PS C:\WINDOWS\system32> Invoke-RestMethod `
+>> -Uri "http://127.0.0.1:5000/health-metrics" `
+>> -Method POST `
+>> -Body $body `
+>> -ContentType "application/json"
+
+message
+-------
+Health metrics created successfully
+
+
+PS C:\WINDOWS\system32>
+PS C:\WINDOWS\system32> node --version
+v26.14.0
+PS C:\WINDOWS\system32> npm --version
+11.21.3
+PS C:\WINDOWS\system32> npx --version
+11.21.3
+PS C:\WINDOWS\system32> cd C:\healthcare-patient-monitoring
+PS C:\healthcare-patient-monitoring> dir frontend
+PS C:\healthcare-patient-monitoring> npx create-react-app frontend
+Need to install the following packages:
+create-react-app@5.1.0
+Ok to proceed? (y) y
+npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+npm warn deprecated fstream-ignore@1.0.5: This package is no longer supported.
+npm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported
+npm warn deprecated uid-number@0.0.6: This package is no longer supported.
+npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated fstream@1.0.12: This package is no longer supported.
+npm warn deprecated tar@2.2.2: Old versions of tar are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+create-react-app is deprecated.
+
+You can find a list of up-to-date React frameworks on react.dev
+For more info see:https://react.dev/link/cra
+
+This error message will only be shown once per install.
+
+Creating a new React app in C:\healthcare-patient-monitoring\frontend.
+
+Installing packages. This might take a couple of minutes.
+Installing react, react-dom, and react-scripts with cra-template...
+
+npm error code ECONNRESET
+npm error syscall read
+npm error errno -4077
+npm error network read ECONNRESET
+npm error network This is a problem related to network connectivity.
+npm error network In most cases you are behind a proxy or have bad network settings.
+npm error network
+npm error network If you are behind a proxy, please make sure that the 'proxy' config is set properly.  See: 'npm help config'
+npm error A complete log of this run can be found in: C:\Users\NaseemSheikh\AppData\Local\npm-cache\_logs\2026-12-08T13_40_03_984Z-debug-0.log
+
+Aborting installation.
+  npm install --no-audit --save --save-exact --loglevel error react react-dom react-scripts cra-template has failed.
+
+Deleting generated file... node_modules
+Deleting generated file... package.json
+Deleting frontend/ from C:\healthcare-patient-monitoring
+Done.
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+PS C:\healthcare-patient-monitoring>
+PS C:\healthcare-patient-monitoring\frontend> npm start
+
+> frontend@0.1.0 start
+> react-scripts start
+
+(node:38760) [DEP_WEBPACK_DEV_SERVER_ON_AFTER_SETUP_MIDDLEWARE] DeprecationWarning: 'onAfterSetupMiddleware' option is deprecated. Please use the 'setupMiddlewares' option.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:38760) [DEP_WEBPACK_DEV_SERVER_ON_BEFORE_SETUP_MIDDLEWARE] DeprecationWarning: 'onBeforeSetupMiddleware' option is deprecated. Please use the 'setupMiddlewares' option.
+Starting the development server...
+Compiled successfully!
+
+You can now view frontend in the browser.
+
+  Local:            http://localhost:3000
+  On Your Network:  http://192.168.56.1:3000
+
+Note that the development build is not optimized.
+To create a production build, use npm run build.
+
+webpack compiled successfully
+
+
+
+
+
+
