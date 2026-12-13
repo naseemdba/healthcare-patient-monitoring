@@ -1,8 +1,11 @@
 from flask import Flask
 from config import Config
 from database import db
-
+from flask import Flask
+from flask_cors import CORS
+ 
 app = Flask(__name__)
+CORS(app) 
 app.config.from_object(Config)
 from routes.patient_routes import patient_bp
 from routes.doctor_routes import doctor_bp
