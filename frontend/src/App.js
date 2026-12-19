@@ -34,6 +34,9 @@ const ENDPOINTS = {
   doctors: "/doctors",
   consultations: "/consultations",
   metrics: "/health-metrics",
+  followups: "/followups",
+  diets: "/diet-plans",
+  exercises: "/exercise-plans",
 };
 
 /* ------------------------------ fields --------------------------- *
@@ -42,10 +45,41 @@ const ENDPOINTS = {
  * ================================================================== */
 
 const PATIENT_FIELDS = [
-  { name: "first_name", label: "First Name", type: "text", required: true, placeholder: "John" },
-  { name: "last_name", label: "Last Name", type: "text", required: true, placeholder: "Smith" },
-  { name: "gender", label: "Gender", type: "select", required: true, options: ["Male", "Female", "Other"] },
-  { name: "email", label: "Email", type: "email", required: true, placeholder: "john.smith@test.com" },
+  {
+    name: "first_name",
+    label: "First Name",
+    type: "text",
+    required: true,
+    placeholder: "Rahul"
+  },
+  {
+    name: "last_name",
+    label: "Last Name",
+    type: "text",
+    required: true,
+    placeholder: "Kumar"
+  },
+  {
+    name: "gender",
+    label: "Gender",
+    type: "select",
+    required: true,
+    options: ["Male", "Female", "Other"]
+  },
+  {
+    name: "phone",
+    label: "Phone Number",
+    type: "text",
+    required: true,
+    placeholder: "Enter patient phone number"
+  },
+  {
+    name: "email",
+    label: "Email",
+    type: "email",
+    required: true,
+    placeholder: "rahul.kumar.test@example.com"
+  }
 ];
 
 const DOCTOR_FIELDS = [
@@ -462,32 +496,54 @@ function App() {
   const [consultations, setConsultations] = useState([]);
   const [metrics, setMetrics] = useState([]);
 
+  const [followups, setFollowups] = useState([]);
+  const [diets, setDiets] = useState([]);
+  const [exercises, setExercises] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [openForm, setOpenForm] = useState(null);
   const [refreshedAt, setRefreshedAt] = useState(null);
-
+  
   const loadAll = useCallback(async () => {
-    setError("");
-    try {
-      const [patientRows, doctorRows, consultationRows, metricRows] = await Promise.all([
-        getJSON(ENDPOINTS.patients, true),
-        getJSON(ENDPOINTS.doctors).catch(() => []),
-        getJSON(ENDPOINTS.consultations).catch(() => []),
-        getJSON(ENDPOINTS.metrics).catch(() => []),
-      ]);
+  setLoading(true);
+  setError("");
 
-      setPatients(patientRows);
-      setDoctors(doctorRows);
-      setConsultations(consultationRows);
-      setMetrics(metricRows);
-      setRefreshedAt(new Date());
-    } catch (loadError) {
-      setError(loadError.message);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  try {
+    const [
+      patientData,
+      doctorData,
+      consultationData,
+      metricsData,
+      followupData,
+      dietData,
+      exerciseData
+    ] = await Promise.all([
+      getJSON(ENDPOINTS.patients),
+      getJSON(ENDPOINTS.doctors),
+      getJSON(ENDPOINTS.consultations),
+      getJSON(ENDPOINTS.metrics),
+      getJSON(ENDPOINTS.followups),
+      getJSON(ENDPOINTS.diets),
+      getJSON(ENDPOINTS.exercises)
+    ]);
+
+    setPatients(patientData);
+    setDoctors(doctorData);
+    setConsultations(consultationData);
+    setMetrics(metricsData);
+    setFollowups(followupData);
+    setDiets(dietData);
+    setExercises(exerciseData);
+    setRefreshedAt(new Date()); 
+
+  } catch (err) {
+    console.error("Dashboard loading error:", err);
+    setError(err.message || "Unable to load dashboard data.");
+
+  } finally {
+    setLoading(false);
+  }
+}, []);
 
   useEffect(() => {
     loadAll();
@@ -579,7 +635,68 @@ function App() {
               onCreated={loadAll}
               dynamicOptions={dynamicOptions}
             />
+            <section style={{ marginTop: "28px", padding: "0 20px" }}>
+  <h2 style={{ color: FLAG.green }}>
+    Follow-up Appointments
+  </h2>
 
+  <DataTable
+    rows={followups}
+    columns={[
+      { key: "patient", label: "Patient" },
+      { key: "doctor", label: "Doctor" },
+      { key: "followup_date", label: "Follow-up Date" },
+      { key: "status", label: "Status" },
+      { key: "remarks", label: "Remarks" }
+    ]}
+  />
+   
+  <div style={styles.totalBand}>
+    Total Follow-ups: {followups.length}
+  </div>
+</section>
+<section style={{ marginTop: "28px", padding: "0 20px" }}>
+
+  <h2 style={{ color: FLAG.green }}>
+    Diet Plan Management
+  </h2>
+
+  <DataTable
+    rows={diets}
+    columns={[
+      { key: "patient", label: "Patient" },
+      { key: "diet_type", label: "Diet Type" },
+      { key: "instructions", label: "Diet Instructions" },
+      { key: "start_date", label: "Start Date" },
+      { key: "end_date", label: "End Date" }
+    ]}
+  />
+
+  <div style={styles.totalBand}>
+    Total Diet Plans: {diets.length}
+  </div>
+</section>
+<section style={{ marginTop: "28px", padding: "0 20px" }}>
+
+  <h2 style={{ color: FLAG.green }}>
+    Exercise Plan Management
+  </h2>
+
+  <DataTable
+    rows={exercises}
+    columns={[
+      { key: "patient", label: "Patient" },
+      { key: "exercise_type", label: "Exercise Type" },
+      { key: "duration_minutes", label: "Duration (Minutes)" },
+      { key: "frequency", label: "Frequency" }
+    ]}
+  />
+
+  <div style={styles.totalBand}>
+    Total Exercise Plans: {exercises.length}
+  </div>
+
+</section>
             <p style={styles.footerNote}>
               {refreshedAt
                 ? `Data last loaded at ${refreshedAt.toLocaleTimeString("en-GB")}.`
