@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+.git/
+.gitignore
+*.png
+*.jpg
+*.jpeg
+test_db.py 
