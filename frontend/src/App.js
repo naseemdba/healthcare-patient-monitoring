@@ -179,6 +179,42 @@ const DIET_FIELDS = [
     required: true
   }
 ];
+const EXERCISE_FIELDS = [
+  {
+    name: "patient_id",
+    label: "Patient",
+    type: "select",
+    required: true,
+    dynamic: "patients",
+    placeholder: "Select patient"
+  },
+  {
+    name: "exercise_type",
+    label: "Exercise Type",
+    type: "text",
+    required: true,
+    placeholder: "Walking"
+  },
+  {
+    name: "duration_minutes",
+    label: "Duration (Minutes)",
+    type: "number",
+    required: true,
+    placeholder: "30"
+  },
+  {
+    name: "frequency",
+    label: "Frequency",
+    type: "select",
+    required: true,
+    options: [
+      "Daily",
+      "3 Days Per Week",
+      "5 Days Per Week",
+      "Weekly"
+    ]
+  }
+];
 const PATIENT_COLUMNS = [
   { key: "patient_id", label: "Patient Id" },
   { key: "first_name", label: "First Name" },
@@ -548,7 +584,9 @@ function Panel({ title, rows, columns, entityKey, openForm, onToggleForm, onCrea
     ? FOLLOWUP_FIELDS  
     : entityKey === "diets"
     ? DIET_FIELDS
-   : []
+    : entityKey === "exercises"
+    ? EXERCISE_FIELDS
+    : []
 }
           path={ENDPOINTS[entityKey]}
           dynamicOptions={dynamicOptions}
@@ -750,27 +788,22 @@ function App() {
   dynamicOptions={dynamicOptions}
 />
 
-<section style={{ marginTop: "28px", padding: "0 20px" }}>
-
-  <h2 style={{ color: FLAG.green }}>
-    Exercise Plan Management
-  </h2>
-
-  <DataTable
-    rows={exercises}
-    columns={[
-      { key: "patient", label: "Patient" },
-      { key: "exercise_type", label: "Exercise Type" },
-      { key: "duration_minutes", label: "Duration (Minutes)" },
-      { key: "frequency", label: "Frequency" }
-    ]}
-  />
-
-  <div style={styles.totalBand}>
-    Total Exercise Plans: {exercises.length}
-  </div>
-
-</section>
+<Panel
+  title="Exercise Plan Management"
+  rows={exercises}
+  columns={[
+    { key: "patient", label: "Patient" },
+    { key: "exercise_type", label: "Exercise Type" },
+    { key: "duration_minutes", label: "Duration (Minutes)" },
+    { key: "frequency", label: "Frequency" }
+  ]}
+  entityKey="exercises"
+  countLabel="Exercise Plans"
+  openForm={openForm}
+  onToggleForm={setOpenForm}
+  onCreated={loadAll}
+  dynamicOptions={dynamicOptions}
+/>
             <p style={styles.footerNote}>
               {refreshedAt
                 ? `Data last loaded at ${refreshedAt.toLocaleTimeString("en-GB")}.`
