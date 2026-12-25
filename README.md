@@ -12,8 +12,6 @@ A capstone project for managing patients, doctors, consultations, health metrics
 - Relational schema with foreign keys between patients, doctors and clinical records
 
 ## Architecture
-<img width="446" height="139" alt="image" src="https://github.com/user-attachments/assets/5102ea84-df0a-431f-9b8d-8b59a754db99" />
-
 
 ```mermaid
 flowchart LR
