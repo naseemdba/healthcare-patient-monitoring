@@ -104,7 +104,81 @@ const METRIC_FIELDS = [
   { name: "heart_rate", label: "Heart Rate", type: "number", placeholder: "72" },
   { name: "weight", label: "Weight (kg)", type: "number", step: "0.1", placeholder: "78.5" },
 ];
-
+const FOLLOWUP_FIELDS = [
+  {
+    name: "patient_id",
+    label: "Patient",
+    type: "select",
+    required: true,
+    dynamic: "patients",
+    placeholder: "Select patient"
+  },
+  {
+    name: "doctor_id",
+    label: "Doctor",
+    type: "select",
+    required: true,
+    dynamic: "doctors",
+    placeholder: "Select doctor"
+  },
+  {
+    name: "followup_date",
+    label: "Follow-up Date",
+    type: "date",
+    required: true,
+    default: "today"
+  },
+  {
+    name: "status",
+    label: "Status",
+    type: "select",
+    required: true,
+    options: ["Pending", "Completed", "Cancelled"]
+  },
+  {
+    name: "remarks",
+    label: "Remarks",
+    type: "text",
+    placeholder: "Review health metrics after one month"
+  }
+];
+const DIET_FIELDS = [
+  {
+    name: "patient_id",
+    label: "Patient",
+    type: "select",
+    required: true,
+    dynamic: "patients",
+    placeholder: "Select patient"
+  },
+  {
+    name: "diet_type",
+    label: "Diet Type",
+    type: "text",
+    required: true,
+    placeholder: "Balanced Diet"
+  },
+  {
+    name: "instructions",
+    label: "Diet Instructions",
+    type: "text",
+    required: true,
+    placeholder: "Include vegetables and fruits"
+  },
+  {
+    name: "start_date",
+    label: "Start Date",
+    type: "date",
+    required: true,
+    default: "today"
+  },
+  {
+    name: "end_date",
+    label: "End Date",
+    type: "date",
+    required: true
+  }
+];
 const PATIENT_COLUMNS = [
   { key: "patient_id", label: "Patient Id" },
   { key: "first_name", label: "First Name" },
@@ -133,7 +207,7 @@ function toList(data) {
 
 async function getJSON(path, required = false) {
   let response;
-  try {
+  try { 
     response = await fetch(`${API_BASE}${path}`);
   } catch (error) {
     throw new Error(
@@ -462,14 +536,20 @@ function Panel({ title, rows, columns, entityKey, openForm, onToggleForm, onCrea
         <EntryForm
           title={countLabel}
           fields={
-            entityKey === "patients"
-              ? PATIENT_FIELDS
-              : entityKey === "doctors"
-              ? DOCTOR_FIELDS
-              : entityKey === "consultations"
-              ? CONSULTATION_FIELDS
-              : METRIC_FIELDS
-          }
+  entityKey === "patients"
+    ? PATIENT_FIELDS
+    : entityKey === "doctors"
+    ? DOCTOR_FIELDS
+    : entityKey === "consultations"
+    ? CONSULTATION_FIELDS
+    : entityKey === "metrics"
+    ? METRIC_FIELDS
+    : entityKey === "followups"
+    ? FOLLOWUP_FIELDS  
+    : entityKey === "diets"
+    ? DIET_FIELDS
+   : []
+}
           path={ENDPOINTS[entityKey]}
           dynamicOptions={dynamicOptions}
           onCreated={onCreated}
@@ -635,47 +715,41 @@ function App() {
               onCreated={loadAll}
               dynamicOptions={dynamicOptions}
             />
-            <section style={{ marginTop: "28px", padding: "0 20px" }}>
-  <h2 style={{ color: FLAG.green }}>
-    Follow-up Appointments
-  </h2>
+            <Panel
+  title="Follow-up Appointments"
+  rows={followups}
+  columns={[
+    { key: "patient", label: "Patient" },
+    { key: "doctor", label: "Doctor" },
+    { key: "followup_date", label: "Follow-up Date" },  
+    { key: "status", label: "Status" },
+    { key: "remarks", label: "Remarks" }
+  ]}
+  entityKey="followups"
+  countLabel="Follow-ups"
+  openForm={openForm}
+  onToggleForm={setOpenForm}
+  onCreated={loadAll}
+  dynamicOptions={dynamicOptions}
+/>
+<Panel
+  title="Diet Plan Management"
+  rows={diets}
+  columns={[
+    { key: "patient", label: "Patient" },
+    { key: "diet_type", label: "Diet Type" },
+    { key: "instructions", label: "Diet Instructions" },
+    { key: "start_date", label: "Start Date" },
+    { key: "end_date", label: "End Date" }
+  ]}
+  entityKey="diets"
+  countLabel="Diet Plans"
+  openForm={openForm}
+  onToggleForm={setOpenForm}
+  onCreated={loadAll}
+  dynamicOptions={dynamicOptions}
+/>
 
-  <DataTable
-    rows={followups}
-    columns={[
-      { key: "patient", label: "Patient" },
-      { key: "doctor", label: "Doctor" },
-      { key: "followup_date", label: "Follow-up Date" },
-      { key: "status", label: "Status" },
-      { key: "remarks", label: "Remarks" }
-    ]}
-  />
-   
-  <div style={styles.totalBand}>
-    Total Follow-ups: {followups.length}
-  </div>
-</section>
-<section style={{ marginTop: "28px", padding: "0 20px" }}>
-
-  <h2 style={{ color: FLAG.green }}>
-    Diet Plan Management
-  </h2>
-
-  <DataTable
-    rows={diets}
-    columns={[
-      { key: "patient", label: "Patient" },
-      { key: "diet_type", label: "Diet Type" },
-      { key: "instructions", label: "Diet Instructions" },
-      { key: "start_date", label: "Start Date" },
-      { key: "end_date", label: "End Date" }
-    ]}
-  />
-
-  <div style={styles.totalBand}>
-    Total Diet Plans: {diets.length}
-  </div>
-</section>
 <section style={{ marginTop: "28px", padding: "0 20px" }}>
 
   <h2 style={{ color: FLAG.green }}>
