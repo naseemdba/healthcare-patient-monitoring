@@ -1,6 +1,6 @@
-class Config:
-    SQLALCHEMY_DATABASE_URI = (
-        "postgresql://healthadmin:HealthCare123@127.0.0.1:5432/healthcaredb"
-    )
+import os
 
+
+class Config:
+    SQLALCHEMY_DATABASE_URI = os.environ["DATABASE_URL"]
     SQLALCHEMY_TRACK_MODIFICATIONS = False
