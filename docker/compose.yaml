@@ -1,0 +1,38 @@
+name: healthcare-monitoring
+
+services:
+
+  backend:
+    image: healthcare-backend:1.0
+    container_name: healthcare-compose-backend
+
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+
+    ports:
+      - "5002:5000"
+
+    networks:
+      - healthcare-network
+
+    restart: unless-stopped
+
+  frontend:
+    image: healthcare-frontend:compose-v1
+    container_name: healthcare-compose-frontend
+
+    ports:
+      - "3002:80"
+
+    depends_on:
+      - backend
+
+    networks:
+      - healthcare-network
+
+    restart: unless-stopped
+
+networks:
+  healthcare-network:
+    external: true
+    name: healthcare-network
